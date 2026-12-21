@@ -64,9 +64,11 @@
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
     var summary = null;
 
+    //once authenticated and authorized, run this code:
     FHIR.oauth2.ready()
       .then(loadSummary)
-      .then(showSummary)
+      .then(showDashboard)
+      //.then(showSummary) //replace the showSummary with the showDashboard function
       .catch(function (error) {
         if (cameBackFromAuth) showError(error);
       });
@@ -114,6 +116,15 @@
         })
         .catch(function () { return []; });
     }
+
+    //function to show dashboard
+    
+    function showDashboard(data){
+      document.getElementById("signed-out").hidden = true; //hide the signed-out feature
+       document.getElementById("record").hidden = false;
+      var patient = data.patient;
+      document.getElementById("identity").textContent = formatName(patient);
+    }  
 
     function showSummary(data) {
       document.getElementById("signed-out").hidden = true;
