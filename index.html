@@ -30,6 +30,13 @@
       </ul>
     </section>
 
+    //custom dashboard section
+    <section id = "dash-view" hidden>
+      <h2>ALS Care Manager</h2>
+      <p id="identity"></p>
+    </section>
+
+    //old section with patient summary
     <section id="record" hidden>
       <h2>Patient</h2>
       <p id="identity"></p>
@@ -128,7 +135,8 @@
 
     function showSummary(data) {
       document.getElementById("signed-out").hidden = true;
-      document.getElementById("record").hidden = false;
+      document.getElementById("record").hidden = true; //changed hidden status to true temp.
+      document.getElementById("dash-view").hidden = false;
       var patient = data.patient;
       document.getElementById("identity").textContent = [
         formatName(patient),
