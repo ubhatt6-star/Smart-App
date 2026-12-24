@@ -1,0 +1,806 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "https://example.org/als-care-manager/demo-patient",
+            "value": "ALS-DEMO-ARTHUR"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Allens",
+            "given": [
+              "Arthur"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-06-15",
+        "address": [
+          {
+            "use": "home",
+            "city": "Chicago",
+            "state": "IL",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+      "resource": {
+        "resourceType": "Organization",
+        "active": true,
+        "name": "Fictional ALS Demo Clinic",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0100",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Organization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Elena"
+            ],
+            "family": "Brooks",
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0101",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e6ae8239-ba4e-4c9d-91c3-fab8943602e8",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "display": "Dr. Elena Brooks"
+        },
+        "organization": {
+          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "display": "Fictional ALS Demo Clinic"
+        },
+        "code": [
+          {
+            "text": "Neurologist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0101",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Hannah"
+            ],
+            "family": "Chen"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0102",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:59993f49-d370-4af7-842f-2a59c3db3e3c",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+          "display": "Hannah Chen"
+        },
+        "organization": {
+          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "display": "Fictional ALS Demo Clinic"
+        },
+        "code": [
+          {
+            "text": "Physical Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0102",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Olivia"
+            ],
+            "family": "Patel"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0103",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a398d95d-0949-4440-8f3b-bf115503d00f",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+          "display": "Olivia Patel"
+        },
+        "organization": {
+          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "display": "Fictional ALS Demo Clinic"
+        },
+        "code": [
+          {
+            "text": "Occupational Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0103",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Sarah"
+            ],
+            "family": "Morgan"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0104",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f12e6410-b54c-41e8-b7c4-1d359cfc5a6f",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+          "display": "Sarah Morgan"
+        },
+        "organization": {
+          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "display": "Fictional ALS Demo Clinic"
+        },
+        "code": [
+          {
+            "text": "Nurse Care Coordinator"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0104",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Daniel"
+            ],
+            "family": "Reed",
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0105",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:377874f4-a652-4f6c-b068-9b93f6de8ec7",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+          "display": "Dr. Daniel Reed"
+        },
+        "organization": {
+          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "display": "Fictional ALS Demo Clinic"
+        },
+        "code": [
+          {
+            "text": "Primary Care Physician"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0105",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Amyotrophic lateral sclerosis (ALS)"
+        },
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "recordedDate": "2026-12-15",
+        "asserter": {
+          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "display": "Dr. Elena Brooks"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a7fe958d-8063-4aff-9735-5b7aa4bdcd04",
+      "resource": {
+        "resourceType": "CareTeam",
+        "status": "active",
+        "name": "ALS Multidisciplinary Care Team",
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "managingOrganization": [
+          {
+            "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+            "display": "Fictional ALS Demo Clinic"
+          }
+        ],
+        "participant": [
+          {
+            "role": [
+              {
+                "text": "Neurologist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+              "display": "Dr. Elena Brooks"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "display": "Fictional ALS Demo Clinic"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Physical Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+              "display": "Hannah Chen"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "display": "Fictional ALS Demo Clinic"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Occupational Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+              "display": "Olivia Patel"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "display": "Fictional ALS Demo Clinic"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Nurse Care Coordinator"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+              "display": "Sarah Morgan"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "display": "Fictional ALS Demo Clinic"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Primary Care Physician"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+              "display": "Dr. Daniel Reed"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "display": "Fictional ALS Demo Clinic"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CareTeam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cca41b80-6b2a-47cc-a662-85c1fdbcfea4",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Physical therapy and wheelchair mobility evaluation"
+        },
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "authoredOn": "2026-12-15",
+        "requester": {
+          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "display": "Dr. Elena Brooks"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+            "display": "Hannah Chen"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+            "display": "ALS"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:38c71a1d-6869-4c51-85a4-7a43b87c1a3b",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "fulfilled",
+        "description": "Neurology consultation",
+        "start": "2026-12-15T09:00:00-06:00",
+        "end": "2026-12-15T10:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+              "display": "Arthur Allens"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+              "display": "Dr. Elena Brooks"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f3e7d69b-52ed-4a2a-a76f-ed81214ce12a",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "booked",
+        "description": "Physical therapy and wheelchair mobility evaluation",
+        "start": "2027-01-05T10:00:00-06:00",
+        "end": "2027-01-05T11:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+              "display": "Arthur Allens"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+              "display": "Hannah Chen"
+            },
+            "status": "accepted"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "urn:uuid:cca41b80-6b2a-47cc-a662-85c1fdbcfea4",
+            "display": "Physical therapy and wheelchair mobility evaluation"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:368ef7f6-24b4-421a-8ad4-d807677de7dc",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Four-wheel walker (rollator)",
+            "type": "user-friendly-name"
+          }
+        ],
+        "type": {
+          "text": "Four-wheel walker (rollator)"
+        },
+        "patient": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3237f58b-86de-42c6-b192-aec99d5d7642",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "device": {
+          "reference": "urn:uuid:368ef7f6-24b4-421a-8ad4-d807677de7dc",
+          "display": "Four-wheel walker (rollator)"
+        },
+        "timingPeriod": {
+          "start": "2026-11-01"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a3c9a4ba-cf33-4012-80f9-bd84231a0c66",
+      "resource": {
+        "resourceType": "DeviceRequest",
+        "status": "draft",
+        "intent": "proposal",
+        "codeCodeableConcept": {
+          "text": "Custom power wheelchair"
+        },
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "authoredOn": "2026-12-15",
+        "requester": {
+          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "display": "Dr. Elena Brooks"
+        },
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+            "display": "ALS"
+          }
+        ],
+        "note": [
+          {
+            "text": "Synthetic demonstration: wheelchair under consideration; mobility evaluation pending. Not a placed order or coverage approval."
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0a7d453a-472a-493d-9df0-c69dcefa8e9e",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "environment"
+        ],
+        "criticality": "low",
+        "code": {
+          "text": "Latex"
+        },
+        "patient": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "recordedDate": "2026-12-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f0f1cbbf-44fb-47e7-ad14-a259580ce29e",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Riluzole"
+        },
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "authoredOn": "2026-12-15",
+        "requester": {
+          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "display": "Dr. Elena Brooks"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b1231e63-182c-4697-b14f-4b1d267f8c8d",
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "text": "Seasonal influenza vaccine"
+        },
+        "patient": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "occurrenceDateTime": "2026-10-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Immunization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:91a60c8c-a0cb-4b1f-8d8c-2e357bf6362c",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "display": "Arthur Allens"
+        },
+        "effectiveDateTime": "2026-12-15T09:00:00-06:00",
+        "valueQuantity": {
+          "value": 76,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+/* ========================================
+   1. COLOR PALETTE
+   ======================================== */
+
+:root {
+    --evergreen: #183E33;
+    --forest: #28604B;
+    --sage: #84A692;
+    --pale-sage: #E5EDE5;
+    --ivory: #FAF8F3;
+    --crimson: #A83242;
+    --rose: #F6E6E8;
+    --burgundy: #48131D;
+    --text: #26382F;
+    --white: #FFFFFF;
+    --border: #CBD8CF;
+}
+
+
+/* ========================================
+   2. GLOBAL STYLING
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #C5D9CA 0,
+        #E5EDE5 200px,
+        #FAF8F3 440px,
+        #FAF8F3 100%
+    );
+
+    position: relative;
+    isolation: isolate;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    min-height: 56px;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 6rem;
+}
+
+.error {
+    color: var(--burgundy);
+}
+
+.muted {
+    color: #444444;
+}
+
+#qr {
+    display: none;
+    margin-top: 0.75rem;
+}
+
+
+/* ========================================
+   3. WHEELCHAIR WATERMARK
+   ======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    right: -40px;
+    bottom: -60px;
+
+    width: min(42vw, 600px);
+    aspect-ratio: 1;
+    opacity: 0.035;
+
+    background-color: var(--evergreen);
+
+    mask: url("./wheelchair-move-solid-full.svg")
+        center / contain no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   4. HEADER AND WORDMARK
+   ======================================== */
+
+.site-header {
+    background-color: var(--evergreen);
+    color: var(--white);
+    border-bottom: 4px solid var(--crimson);
+    padding: 0.75rem 1.25rem;
+}
+
+.header-content {
+    max-width: 1160px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.site-header .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.wordmark strong {
+    font-weight: 800;
+}
+
+.brand-icon {
+    display: inline-block;
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+
+    background-color: var(--pale-sage);
+    flex-shrink: 0;
+}
+
+.brand-icon::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+
+    background-color: var(--evergreen);
+
+    mask: url("./wheelchair-move-solid-full.svg")
+        center / contain no-repeat;
+}
+
+#sign-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    min-height: 48px;
+    padding: 0.5rem 1rem;
+
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    border: 1px solid var(--sage);
+    border-radius: 8px;
+}
+
+#sign-out:hover {
+    background-color: var(--forest);
+}
+
+#sign-out:focus-visible {
+    outline-color: var(--white);
+}
+
+
+/* ========================================
+   5. DASHBOARD LAYOUT
+   ======================================== */
+
+#dash-view {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+#dash-view > section {
+    grid-column: span 3;
+    margin: 0;
+}
+
+#dash-view > section > p {
+    margin: 0;
+}
+
+#welcome {
+    grid-column: 1 / -1;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+#dash-view #explore-page {
+    grid-column: span 4;
+}
+
+#dash-view #next-appointment {
+    grid-column: span 2;
+}
+
+#dash-view #share-records {
+    grid-column: 1 / -1;
+}
+
+
+/* ========================================
+   6. DASHBOARD NAVIGATION CARDS
+   ======================================== */
+
+#dash-view button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    width: 100%;
+    height: 100%;
+    min-height: 88px;
+    padding: 1rem 1.25rem;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background-color: var(--white);
+    color: var(--evergreen);
+
+    font-weight: 600;
+    text-align: left;
+
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease;
+}
+
+#dash-view button:hover {
+    background-color: var(--pale-sage);
+    border-color: var(--sage);
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    background-color: var(--pale-sage);
+    color: var(--forest);
+
+    font-size: 1.25rem;
+}
+
+.card-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 0.25rem;
+}
+
+.card-description {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.card-arrow {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+
+/* ========================================
+   7. POWER WHEELCHAIR JOURNEY CARD
+   ======================================== */
+
+#dash-view #journey-button {
+    background-color: var(--evergreen);
+    color: var(--white);
+
+    font-size: 1.5rem;
+    min-height: 160px;
+
+    border-color: var(--evergreen);
+}
+
+#dash-view #journey-button:hover {
+    background-color: var(--forest);
+}
+
+#journey-button .card-icon {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+}
+
+#journey-button .card-description {
+    color: var(--white);
+}
+
+
+/* ========================================
+   8. NEXT APPOINTMENT CARD
+   ======================================== */
+
+#next-appointment {
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 1rem 1.25rem;
+}
+
+#next-appointment h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--forest);
+
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--pale-sage);
+}
+
+#next-appt-info {
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--evergreen);
+}
+
+#next-appt-date {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0.5rem 0;
+}
+
+#next-appt-date:empty {
+    display: none;
+}
+
+#next-appt-status {
+    display: inline-block;
+    background-color: var(--pale-sage);
+    color: var(--evergreen);
+    border-radius: 6px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   9. SHARE MY RECORDS CARD
+   ======================================== */
+
+#dash-view #records-button {
+    background-color: var(--rose);
+    color: var(--burgundy);
+    border-color: #DCC0C5;
+}
+
+#dash-view #records-button:hover {
+    background-color: #ECD4D8;
+}
+
+#records-button .card-icon {
+    background-color: #ECD4D8;
+    color: var(--burgundy);
+}
+
+
+/* ========================================
+   10. RESPONSIVE LAYOUT
+   ======================================== */
+
+/* Tablets and smaller desktop windows */
+
+@media (max-width: 900px) {
+
+    #dash-view #explore-page,
+    #dash-view #next-appointment {
+        grid-column: span 3;
+    }
+
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 700px) {
+
+    body::before {
+        display: none;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    #dash-view {
+        grid-template-columns: 1fr;
+    }
+
+    #dash-view > section,
+    #dash-view #explore-page,
+    #dash-view #next-appointment,
+    #dash-view #share-records {
+        grid-column: 1 / -1;
+    }
+
+    #welcome {
+        font-size: 1.6rem;
+    }
+
+    #dash-view #journey-button {
+        font-size: 1.25rem;
+        min-height: 140px;
+    }
+
+    .site-header .wordmark {
+        font-size: 1.25rem;
+    }
+
+    #dash-view button {
+        padding: 1rem;
+    }
+
+}
+
+
+/* ========================================
+   11. REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dash-view button {
+        transition: none;
+    }
+
+}
