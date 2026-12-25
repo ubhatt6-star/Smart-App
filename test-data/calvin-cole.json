@@ -1,0 +1,1831 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "https://example.org/als-care-manager/demo-patient",
+            "value": "ALS-DEMO-CALVIN"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Calvin"
+            ],
+            "family": "Cole"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1961-08-22"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+      "resource": {
+        "resourceType": "Organization",
+        "active": true,
+        "name": "Fictional ALS Demo Center",
+        "address": [
+          {
+            "city": "Chicago",
+            "state": "IL",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Organization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo Center \u2014 Neurology",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo Center \u2014 Rehabilitation",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Nora"
+            ],
+            "family": "Hayes",
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0110",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:79766820-0a43-4d73-b691-0519f9fb457c",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+            "display": "Demo Center \u2014 Neurology"
+          }
+        ],
+        "code": [
+          {
+            "text": "Neurologist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0110",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Alex"
+            ],
+            "family": "Rivera"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0111",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1584a133-3347-4e0e-a10f-c8de2ecd06e5",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+          "display": "Alex Rivera"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Physical Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0111",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7f39c61f-c716-4c52-bc3f-11894552fbf4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Mei"
+            ],
+            "family": "Lin"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0112",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2d7cd191-1d05-4adc-bd72-b4e359c7d923",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:7f39c61f-c716-4c52-bc3f-11894552fbf4",
+          "display": "Mei Lin"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Occupational Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0112",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:51e94a8a-5e2a-4fe7-8bf9-a2debfe8dbee",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Sam"
+            ],
+            "family": "West"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0113",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6b75f9ae-0fdb-4de3-b180-1f5d87877484",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:51e94a8a-5e2a-4fe7-8bf9-a2debfe8dbee",
+          "display": "Sam West"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+            "display": "Demo Center \u2014 Neurology"
+          }
+        ],
+        "code": [
+          {
+            "text": "Nurse Care Coordinator"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0113",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:876aa16f-9a80-4e8b-b6e8-cce971014b76",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Leah"
+            ],
+            "family": "Grant",
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0114",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:625793ce-4c0c-4c21-97c6-af37bfd380b3",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:876aa16f-9a80-4e8b-b6e8-cce971014b76",
+          "display": "Dr. Leah Grant"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+            "display": "Demo Center \u2014 Neurology"
+          }
+        ],
+        "code": [
+          {
+            "text": "Primary Care Physician"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0114",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f6ad7910-e807-4b11-9db3-7874412b18b3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Evan"
+            ],
+            "family": "Baker"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0115",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:aa33dcb2-81b5-42e0-86ef-839999ed5d46",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:f6ad7910-e807-4b11-9db3-7874412b18b3",
+          "display": "Evan Baker"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Speech Language Pathologist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0115",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5dc059f8-e48b-4534-abf1-e841cf30b757",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Avery"
+            ],
+            "family": "Stone"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0116",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7d413d90-631c-4973-91ad-96df4f6761dc",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:5dc059f8-e48b-4534-abf1-e841cf30b757",
+          "display": "Avery Stone"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Respiratory Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0116",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e03777f5-2084-410a-8054-8407f59286f4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Lina"
+            ],
+            "family": "Park"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0117",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3f36ccd2-3f55-4d9e-9de4-5784362bc0c2",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:e03777f5-2084-410a-8054-8407f59286f4",
+          "display": "Lina Park"
+        },
+        "organization": {
+          "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Assistive Technology Professional"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0117",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:07949b20-449e-44d7-9320-6ee07eee0304",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Amyotrophic lateral sclerosis (ALS)"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "recordedDate": "2026-12-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:64d9d251-7461-48cb-88ad-c03140ecca37",
+      "resource": {
+        "resourceType": "CareTeam",
+        "status": "active",
+        "name": "ALS Multidisciplinary Care Team",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "managingOrganization": [
+          {
+            "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+            "display": "Fictional ALS Demo Center"
+          }
+        ],
+        "participant": [
+          {
+            "role": [
+              {
+                "text": "Neurologist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+              "display": "Dr. Nora Hayes"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Physical Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+              "display": "Alex Rivera"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Occupational Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:7f39c61f-c716-4c52-bc3f-11894552fbf4",
+              "display": "Mei Lin"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Nurse Care Coordinator"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:51e94a8a-5e2a-4fe7-8bf9-a2debfe8dbee",
+              "display": "Sam West"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Primary Care Physician"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:876aa16f-9a80-4e8b-b6e8-cce971014b76",
+              "display": "Dr. Leah Grant"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Speech Language Pathologist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:f6ad7910-e807-4b11-9db3-7874412b18b3",
+              "display": "Evan Baker"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Respiratory Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:5dc059f8-e48b-4534-abf1-e841cf30b757",
+              "display": "Avery Stone"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Assistive Technology Professional"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:e03777f5-2084-410a-8054-8407f59286f4",
+              "display": "Lina Park"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:a2bb8247-8e30-40e8-bbb4-5e87da074d31",
+              "display": "Fictional ALS Demo Center"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CareTeam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d52c7c38-4ab4-4958-9be8-17c32ed3a75f",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Power wheelchair seating and mobility reassessment"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "authoredOn": "2026-12-18",
+        "requester": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+            "display": "Alex Rivera"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:07949b20-449e-44d7-9320-6ee07eee0304"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:433fd376-ee6e-4a19-8d05-6a5066505ccb",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Home accessibility and equipment review"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "authoredOn": "2026-12-18",
+        "requester": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:7f39c61f-c716-4c52-bc3f-11894552fbf4",
+            "display": "Mei Lin"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:07949b20-449e-44d7-9320-6ee07eee0304"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2d938070-3038-464b-985a-287a37e7518f",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "text": "Initial power wheelchair evaluation"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "authoredOn": "2026-08-10",
+        "requester": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+            "display": "Alex Rivera"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:07949b20-449e-44d7-9320-6ee07eee0304"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b0e97fd7-f525-4758-84a1-8c511fdbb69c",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "fulfilled",
+        "description": "Initial power wheelchair evaluation",
+        "start": "2026-09-10T10:00:00-05:00",
+        "end": "2026-09-10T11:00:00-05:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+              "display": "Calvin Cole"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+              "display": "Alex Rivera"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+              "display": "Demo Center \u2014 Rehabilitation"
+            },
+            "status": "accepted"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "urn:uuid:2d938070-3038-464b-985a-287a37e7518f"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c8305092-c02e-4592-84b4-f604474daf1b",
+      "resource": {
+        "resourceType": "Encounter",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "appointment": [
+          {
+            "reference": "urn:uuid:b0e97fd7-f525-4758-84a1-8c511fdbb69c"
+          }
+        ],
+        "period": {
+          "start": "2026-09-10T10:00:00-05:00",
+          "end": "2026-09-10T11:00:00-05:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+              "display": "Demo Center \u2014 Rehabilitation"
+            }
+          }
+        ],
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+              "display": "Alex Rivera"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a1173c99-41b8-45f3-bff1-6239358fdcfb",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "status": "current",
+        "docStatus": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11492-6",
+              "display": "Provider-unspecified outpatient Note"
+            }
+          ],
+          "text": "Visit summary"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "date": "2026-09-10T11:00:00-05:00",
+        "author": [
+          {
+            "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+            "display": "Alex Rivera"
+          }
+        ],
+        "description": "Synthetic visit summary",
+        "context": {
+          "encounter": [
+            {
+              "reference": "urn:uuid:c8305092-c02e-4592-84b4-f604474daf1b"
+            }
+          ]
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Visit summary",
+              "data": "U3ludGhldGljIGRlbW9uc3RyYXRpb24gb25seS4gU2VhdGluZyBhbmQgbW9iaWxpdHkgbmVlZHMgd2VyZSByZXZpZXdlZC4gQ2FsdmluIGlkZW50aWZpZWQgaW5kZXBlbmRlbnQgbW92ZW1lbnQgYXJvdW5kIHRoZSBob21lIGFuZCBjb21tdW5pY2F0aW9uIGFjY2VzcyBhcyBwcmlvcml0aWVzLiBUaGUgdGVhbSBkaXNjdXNzZWQgd2hlZWxjaGFpciBvcHRpb25zIGFuZCBkb2N1bWVudGVkIGEgcmVxdWVzdCBmb3IgZXF1aXBtZW50LiBBIGxhdGVyIGZvbGxvdy11cCBpcyByZWNvcmRlZCBzZXBhcmF0ZWx5Lg=="
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "DocumentReference"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:33417c1c-e542-4c65-b657-8709d66e2226",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "fulfilled",
+        "description": "Multidisciplinary ALS follow-up",
+        "start": "2026-12-18T09:00:00-06:00",
+        "end": "2026-12-18T10:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+              "display": "Calvin Cole"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+              "display": "Dr. Nora Hayes"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+              "display": "Demo Center \u2014 Neurology"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ca4f00a8-d275-4d83-abb3-cc006b65f98d",
+      "resource": {
+        "resourceType": "Encounter",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "appointment": [
+          {
+            "reference": "urn:uuid:33417c1c-e542-4c65-b657-8709d66e2226"
+          }
+        ],
+        "period": {
+          "start": "2026-12-18T09:00:00-06:00",
+          "end": "2026-12-18T10:00:00-06:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "urn:uuid:d5b1d2a3-bc6b-4793-be8d-76c03a54896e",
+              "display": "Demo Center \u2014 Neurology"
+            }
+          }
+        ],
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+              "display": "Dr. Nora Hayes"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f244319a-9568-4893-995c-8bff3fa4fb7a",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "status": "current",
+        "docStatus": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11492-6",
+              "display": "Provider-unspecified outpatient Note"
+            }
+          ],
+          "text": "Visit summary"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "date": "2026-12-18T10:00:00-06:00",
+        "author": [
+          {
+            "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+            "display": "Dr. Nora Hayes"
+          }
+        ],
+        "description": "Synthetic visit summary",
+        "context": {
+          "encounter": [
+            {
+              "reference": "urn:uuid:ca4f00a8-d275-4d83-abb3-cc006b65f98d"
+            }
+          ]
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Visit summary",
+              "data": "U3ludGhldGljIGRlbW9uc3RyYXRpb24gb25seS4gQ2FsdmluIHJlcG9ydHMgdXNpbmcgaGlzIGN1c3RvbSBwb3dlciB3aGVlbGNoYWlyIGF0IGhvbWUuIFRoZSB0ZWFtIGRvY3VtZW50ZWQgaGlzIGN1cnJlbnQgc3VwcG9ydCBuZWVkcyBhbmQgcmVxdWVzdGVkIGEgc2VhdGluZyByZWFzc2Vzc21lbnQgYW5kIGhvbWUgYWNjZXNzaWJpbGl0eSByZXZpZXcuIEhlIHByZWZlcnMgdG8gdXNlIGhpcyBjb21tdW5pY2F0aW9uIGRldmljZSBkdXJpbmcgdmlzaXRzLiBObyBuZXcgZXF1aXBtZW50IGRlbGl2ZXJ5IG9yIGNvdmVyYWdlIGRlY2lzaW9uIHdhcyBkb2N1bWVudGVkLg=="
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "DocumentReference"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:98680456-313a-4a8c-9694-1283f3880a4f",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "booked",
+        "description": "Power wheelchair seating and mobility reassessment",
+        "start": "2027-01-08T11:00:00-06:00",
+        "end": "2027-01-08T12:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+              "display": "Calvin Cole"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+              "display": "Alex Rivera"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+              "display": "Demo Center \u2014 Rehabilitation"
+            },
+            "status": "accepted"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "urn:uuid:d52c7c38-4ab4-4958-9be8-17c32ed3a75f"
+          }
+        ],
+        "patientInstruction": "Bring your current wheelchair and a list of concerns to discuss."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:010cb7ba-53b3-441e-870f-36d321ef9a55",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "booked",
+        "description": "Communication access follow-up",
+        "start": "2027-01-14T13:00:00-06:00",
+        "end": "2027-01-14T14:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+              "display": "Calvin Cole"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:f6ad7910-e807-4b11-9db3-7874412b18b3",
+              "display": "Evan Baker"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:b930dc1e-5fce-45fe-ba92-36a22af6f890",
+              "display": "Demo Center \u2014 Rehabilitation"
+            },
+            "status": "accepted"
+          }
+        ],
+        "patientInstruction": "Bring your communication device if available."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b7d16328-c23d-4118-a16a-191294a1bca8",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Custom power wheelchair",
+            "type": "user-friendly-name"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3524e8f2-8c3e-421c-ba5d-966d338ec77b",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "device": {
+          "reference": "urn:uuid:b7d16328-c23d-4118-a16a-191294a1bca8",
+          "display": "Custom power wheelchair"
+        },
+        "timingPeriod": {
+          "start": "2026-11-20"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cebb9330-759e-45b4-892d-627b97062da2",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Noninvasive ventilation device (BiPAP)",
+            "type": "user-friendly-name"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3fd20cec-eeb8-40ca-a632-0258b8a3a22c",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "device": {
+          "reference": "urn:uuid:cebb9330-759e-45b4-892d-627b97062da2",
+          "display": "Noninvasive ventilation device (BiPAP)"
+        },
+        "timingPeriod": {
+          "start": "2026-10-10"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7dc7f644-43c3-47bc-902f-fd640ae63ffb",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Cough assist device",
+            "type": "user-friendly-name"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:21b0e7ae-922f-4c44-9ede-e5eada35a0a5",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "device": {
+          "reference": "urn:uuid:7dc7f644-43c3-47bc-902f-fd640ae63ffb",
+          "display": "Cough assist device"
+        },
+        "timingPeriod": {
+          "start": "2026-10-10"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d820369e-eacb-4b39-8cb9-38cfaca84f79",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Gastrostomy feeding tube",
+            "type": "user-friendly-name"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1c2e0318-ea2e-4716-be42-5d035f464b00",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "device": {
+          "reference": "urn:uuid:d820369e-eacb-4b39-8cb9-38cfaca84f79",
+          "display": "Gastrostomy feeding tube"
+        },
+        "timingPeriod": {
+          "start": "2026-11-01"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bfda10de-9f15-40d1-b84b-cb4bf7f79b9e",
+      "resource": {
+        "resourceType": "Device",
+        "status": "active",
+        "deviceName": [
+          {
+            "name": "Eye-gaze speech-generating communication device",
+            "type": "user-friendly-name"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Device"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7f0a59da-f460-4268-ba7d-d8d0ce32aa6f",
+      "resource": {
+        "resourceType": "DeviceUseStatement",
+        "status": "active",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "device": {
+          "reference": "urn:uuid:bfda10de-9f15-40d1-b84b-cb4bf7f79b9e",
+          "display": "Eye-gaze speech-generating communication device"
+        },
+        "timingPeriod": {
+          "start": "2026-11-20"
+        },
+        "recordedOn": "2026-12-15",
+        "source": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceUseStatement"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4724dc97-72f7-474e-aeee-cc8009c95e6f",
+      "resource": {
+        "resourceType": "DeviceRequest",
+        "status": "completed",
+        "intent": "order",
+        "codeCodeableConcept": {
+          "text": "Custom power wheelchair"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "authoredOn": "2026-09-10",
+        "requester": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:07949b20-449e-44d7-9320-6ee07eee0304"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eb8517b8-39e1-46a6-8fba-11cf8f12275b",
+      "resource": {
+        "resourceType": "DeviceRequest",
+        "status": "draft",
+        "intent": "proposal",
+        "codeCodeableConcept": {
+          "text": "Wheelchair seating adjustment"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "authoredOn": "2026-12-18",
+        "requester": {
+          "reference": "urn:uuid:5091d580-9d3b-45a9-ad97-dd816db0f128",
+          "display": "Alex Rivera"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "DeviceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:aef6d080-ddfd-420b-8590-77440fe0ec4b",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Transfer assistance"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueString": "Requires assistance with transfers; confirm current transfer plan with care team."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cf5720e7-ef05-4ad5-8ccc-dc784e6e33ad",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Respiratory support"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueString": "Noninvasive ventilation and cough assist devices recorded; settings not included."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:30161b2d-9369-40c4-afc6-951c9551314d",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Swallowing status"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueString": "Feeding tube on record; confirm current nutrition instructions with care team."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:858b0b04-3242-434c-9774-912f199fdf7b",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Communication preferences"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueString": "Prefers eye-gaze communication device; allow time for responses."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9a4e2a7e-970d-45b3-af6b-c433b473dd3e",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Code status"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueString": "Full code (synthetic test record; verify current source documentation)."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:367cee2b-5241-45dc-afd6-d8f3ceaf48fd",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Latex"
+        },
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Rash"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AllergyIntolerance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2a0b519a-6f7c-4dd9-9c45-5f08dfbb0e69",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Riluzole"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "requester": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "authoredOn": "2026-12-18"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4d3e50f2-4d6a-4fff-a9fc-a4ef4b429170",
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "text": "Seasonal influenza vaccine"
+        },
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "occurrenceDateTime": "2026-10-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Immunization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7745fea0-a072-486b-ba9c-8cdf01e492b2",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "effectiveDateTime": "2026-12-18",
+        "valueQuantity": {
+          "value": 72,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4cb4033e-3f99-45a2-beff-246d315f4a1b",
+      "resource": {
+        "resourceType": "CarePlan",
+        "status": "active",
+        "intent": "plan",
+        "subject": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "title": "Multidisciplinary ALS follow-up plan",
+        "description": "Synthetic care plan: coordinate mobility reassessment, communication access and home equipment review.",
+        "careTeam": [
+          {
+            "reference": "urn:uuid:64d9d251-7461-48cb-88ad-c03140ecca37"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CarePlan"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:298a3faf-31e6-4485-98ab-fddcb1941a88",
+      "resource": {
+        "resourceType": "Consent",
+        "status": "active",
+        "scope": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+              "code": "adr"
+            }
+          ]
+        },
+        "category": [
+          {
+            "text": "Advance directive on file (synthetic example)"
+          }
+        ],
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "dateTime": "2026-12-18"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Consent"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:24b541e9-8cd3-4429-84ac-75dbdb4518db",
+      "resource": {
+        "resourceType": "NutritionOrder",
+        "status": "active",
+        "intent": "order",
+        "patient": {
+          "reference": "urn:uuid:c3061857-cb38-4b1b-9575-cb121cc349d7",
+          "display": "Calvin Cole"
+        },
+        "dateTime": "2026-12-18T10:00:00-06:00",
+        "orderer": {
+          "reference": "urn:uuid:f6cd9fe9-4449-45b5-a18b-dd73f97a68a0",
+          "display": "Dr. Nora Hayes"
+        },
+        "note": [
+          {
+            "text": "Synthetic nutrition plan record. Verify current instructions with care team."
+          }
+        ],
+        "enteralFormula": {
+          "baseFormulaType": {
+            "text": "Enteral nutrition plan on record"
+          }
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "NutritionOrder"
+      }
+    }
+  ]
+}

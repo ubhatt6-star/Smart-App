@@ -10,15 +10,16 @@
   <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
   <!-- css styling link -->
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="icon" href="./wheelchair-move-solid-full.svg" type="image/svg+xml">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" hidden>
     <div class="header-content">
 
-        <h1 class="wordmark">
+        <h1 class="wordmark"><button id="home-button" type="button" class="wordmark">
             <span class="brand-icon" aria-hidden="true"></span>
-            <span>My <strong>ALS</strong> Mobility</span>
+            <span>My <strong>ALS</strong> Mobility</span></button>
         </h1>
 
         <!-- SIGN-OUT LINK -->
@@ -31,19 +32,24 @@
 </header>
 
   <main>
-    <section class = "app-view" id="signed-out">
-      <p>Sign in as the patient. This app builds an International Patient Summary from your sandbox record, then a SMART Health Link you can scan.</p>
-      <ul>
-        <li><a href="./launch.html">Sign in</a></li>
-        <li><a href="./health.html">Health check</a></li>
-      </ul>
+    <section class="app-view" id="signed-out">
+      <div class="welcome-card">
+        <span class="brand-icon welcome-icon" aria-hidden="true"></span>
+        <h1 class="welcome-wordmark">My <strong>ALS</strong> Mobility</h1>
+        <div class="brand-underline" aria-hidden="true"></div>
+        <p>Find your care team, prepare for appointments, and explore mobility options as your needs change.</p>
+        <a class="primary-action" href="./launch.html"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</a>
+        <p class="muted">Connect to your health record to get started.</p>
+      </div>
+      <p class="demo-label">Academic prototype · Synthetic patient records only</p>
     </section>
 
 <!-- APP SECTIONS -->
 
     <!-- dashboard -->
     <section class = "app-view" id = "dash-view" hidden>
-      <p id="welcome"></p>
+      <h2 id="welcome"></h2>
+      <p class="dashboard-purpose">Find your care team, prepare for appointments, and explore mobility options as your needs change.</p>
 
         <!-- button to go to journey page -->
        <section id = "explore-page">
@@ -152,928 +158,505 @@
       </section>
     </section>
 
-    <!-- care team section -->
-    <section class = "app-view" id = "team" hidden>
-      <!-- back button -->
-      <p><button class="back-button" type="button">BACK</button></p>
-      <h2>Care Team</h2>
-      <ul id = "care-team-list"></ul>
 
+    <!-- Care team directory -->
+    <section class="app-view" id="team" hidden>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Care Team</h2></div>
+      <ul id="care-team-list" class="directory-list"></ul>
     </section>
 
-    <!-- share records section -->
-    <section class = "app-view" id = "records-view" hidden>
-       <!-- back button -->
-       <p><button class="back-button" type="button">BACK</button></p>
-      <h2>RECORDS VIEW</h2>
-       <section>
-        <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
-        <p><button id="share" type="button">Create health link</button></p>
-        <p id="share-status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <p id="qr" aria-label="QR code for the SMART Health Link"></p>
-      </section>
+    <!-- Share records: preview and consent before generating a public demo link -->
+    <section class="app-view" id="records-view" hidden>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>Share My Records</h2></div>
+      <p>Share your health and daily care information with another healthcare provider using a link or QR code.</p>
+      <div class="surface share-card">
+        <div class="person-heading"><span class="card-icon"><i class="fa-solid fa-file-medical" aria-hidden="true"></i></span><div><h3 id="share-name"></h3><p class="muted">International Patient Summary</p></div></div>
+        <h3>Information included when available</h3>
+        <div class="two-columns"><div><h4>Medical information</h4><ul><li>Health conditions</li><li>Medications</li><li>Allergies</li><li>Clinical results</li><li>Immunizations</li></ul></div><div><h4>Care and support</h4><ul><li>Assistive equipment</li><li>Functional status</li><li>Care plan and contacts</li><li>Advance directives</li></ul></div></div>
+        <button class="secondary-action" id="preview-button" type="button" aria-expanded="false" aria-controls="share-preview"><i class="fa-solid fa-eye" aria-hidden="true"></i> Preview information to be shared</button>
+        <div id="share-preview" hidden></div>
+      </div>
+      <div class="privacy-notice"><h3><i class="fa-solid fa-lock" aria-hidden="true"></i> Before you share</h3><p>Anyone who obtains your sharing link may be able to view your health information. Only share it with people you trust. This demo uploads an encrypted summary to a public demo service; it is not for real patient data.</p><label class="check-row"><input id="share-confirm" type="checkbox"> I confirm this is synthetic patient information and want to create a demo sharing link.</label></div>
+      <button id="share" class="primary-action" type="button" disabled><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Create sharing link and QR code</button>
+      <p id="share-status" role="status"></p>
+      <div class="surface" id="share-output" hidden>
+        <h3>Your summary is ready to share</h3>
+        <div class="share-result"><div id="qr" aria-label="QR code for the SMART Health Link"></div><div><p>Have your provider scan the code, or copy the link.</p><button class="primary-action" id="copy-link" type="button">Copy link</button><a id="open-link" class="secondary-action" target="_blank" rel="noopener noreferrer">Open shared summary</a></div></div>
+        <label for="share-link">Sharing link</label><textarea id="share-link" readonly rows="3"></textarea>
+      </div>
     </section>
 
-    <!-- appointments section-->
-    <section class = "app-view" id = "appts-view" hidden>
-      <!-- back button -->
-        <p><button class="back-button" type="button">BACK</button></p>
-      <h3>Upcoming appointments</h3>
-      <ul id = "upcoming-appt-list"></ul>
-
-      <h3 id>Referrals</h3>
-      <ul id = "referral-list"></ul>
-
-      <h3 id>Past appointments</h3>
-      <ul id = "past-appt-list"></ul>
-
-      <h3 id>Other appointments</h3>
-      <ul id = "other-appt-list"></ul>
+    <!-- Chronological appointments and linked referrals -->
+    <section class="app-view" id="appts-view" hidden>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>Referrals &amp; Appointments</h2></div>
+      <h3>Upcoming appointments</h3><ul class="record-list" id="upcoming-appt-list"></ul>
+      <h3>Other referrals</h3><p class="muted">A referral is a request for care, not a scheduled appointment.</p><ul class="record-list" id="referral-list"></ul>
+      <h3>Past appointments</h3><ul class="record-list" id="past-appt-list"></ul>
+      <div id="other-appts" hidden><h3>Other appointments</h3><ul class="record-list" id="other-appt-list"></ul></div>
     </section>
 
-    <!-- equipment section -->
-    <section class = "app-view" id = "equips-view" hidden>
-       <!-- back button -->
-        <p><button class="back-button" type="button">BACK</button></p>
-      <h2>Current Equipment</h2>
-      <ul id = "current-equip"></ul>
-      <h2>Requests for Equipment</h2>
-      <ul id = "equip-request"></ul>
-      <button id = "explore-equip">Explore the power wheelchair journey</button>
+    <!-- Equipment inventory -->
+    <section class="app-view" id="equips-view" hidden>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Assistive Equipment</h2><button id="add-equip" class="primary-action" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add equipment</button></div>
+      <form id="equipment-form" class="surface" hidden>
+        <h3>Add equipment</h3><p>Record equipment you use that is missing from your health record. Entries are kept in this session only, not saved to the EHR or shared.</p>
+        <label for="equipment-type">Equipment type</label>
+        <select id="equipment-type" required><option value="">Choose equipment</option><option>Cane</option><option>Walker or rollator</option><option>Manual wheelchair</option><option>Power wheelchair</option><option>Other equipment</option></select>
+        <div id="equipment-other-wrap" hidden><label for="equipment-other">Equipment name</label><input id="equipment-other" maxlength="100"></div>
+        <label for="equipment-date">Date you started using it (optional)</label><input type="date" id="equipment-date">
+        <div class="action-row"><button type="button" class="secondary-action" id="cancel-equip">Cancel</button><button class="primary-action" type="submit">Add equipment</button></div>
+      </form>
+      <div class="equipment-layout"><div>
+        <h3>Equipment in use</h3><ul id="current-equip" class="record-list"></ul>
+        <div id="self-report-section" hidden><h3>Added by you</h3><p class="muted">Temporary entries · not saved to the EHR or included in shared records.</p><ul id="self-equip" class="record-list"></ul></div>
+        <h3>Equipment requests</h3><ul id="equip-request" class="record-list"></ul>
+        <div id="previous-equipment" hidden><h3>Other equipment records</h3><ul id="previous-equip" class="record-list"></ul></div>
+      </div><aside class="equipment-guide">
+        <div class="sage-panel"><i class="fa-solid fa-users" aria-hidden="true"></i><h3>Need help with your equipment?</h3><p>Discuss adjustments, repairs or changes to your mobility needs with your care team.</p><button class="secondary-action" id="equip-care" type="button">My Care Team <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+        <div class="dark-panel"><i class="fa-solid fa-wheelchair-move" aria-hidden="true"></i>
+          <h3>Considering a power wheelchair?</h3>
+          <p id = "equipment-journey-description">Learn about evaluations, equipment choices, coverage and delivery.</p>
+          <button class="secondary-action" id="explore-equip" type="button">Explore the journey 
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </aside></div>
     </section>
 
     <!-- Explore equipment section -->
-     <section class = "app-view" id = "explore-view" hidden>
-       <!-- NOTE: the back button heads back to the assistive equipment -->
-        <p><button class="back-button" type="button" id = "back-equip">BACK</button></p>
-      <h2>My Power Wheelchair Journey</h2>
-      <details>
-          <summary>1. Discuss your mobility needs</summary>
-          <p>
-            Start early! Talk to your care team if walking or daily tasks become harder. Your provider can help you decide whether a power wheelchair is right for you.
-          </p>
-          <h4>Ask your care team:</h4>
-          <ul>
-            <li>When should I start?</li>
-            <li>Can I borrow equipment while I wait?</li>
-          </ul>
-          <h3>People on your care team</h3>
-          <ul id = "mobility-care-team"></ul>
+     <section class="app-view" id="explore-view" hidden>
 
-          <h3>Appointments with these team members</h3>
-          <ul id = "mobility-appt-list"></ul>
-      </details>
+      <div class="journey-heading">
+       <button class="back-button" type="button" id="back-equip">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            Back
+       </button>
+      <h2>Your power wheelchair journey</h2>
+     </div>
 
-      <details>
-        <summary>2. Mobility and seating evaluation</summary>
-         <p>
-           Your therapist and equipment specialist can help you find a wheelchair that fits your body, needs, and daily life.
-          </p>
-          <h4>Ask your care team:</h4>
-          <ul>
-            <li>What should I bring to my visit?</li>
-            <li>Can my chair adapt as my needs change?</li>
-          </ul>
+    <p class="journey-intro">
+        Explore any topic at your own pace.
+        Some may happen at the same time.
+    </p>
 
-        <h3>People on your care team</h3>
-        <ul id = "eval-care-team"></ul>
+    <!-- Mobile topic selector -->
+    <div class="journey-mobile-nav">
+        <label for="journey-select">Explore a topic</label>
 
-        <h3>Appointments with these team members</h3>
-        <ul id = "eval-appt-list"></ul>
+        <select id="journey-select">
+            <option value="mobility-topic">Talking about mobility</option>
+            <option value="eval-topic">Finding your wheelchair</option>
+            <option value="custom-topic">Making it your own</option>
+            <option value="home-topic">Getting your home ready</option>
+            <option value="order-topic">Ordering and coverage</option>
+            <option value="delivery-topic">Delivery and training</option>
+        </select>
+    </div>
 
-        <h3>Referrals</h3>
-        <ul id = "eval-referral-list"></ul>
+    <div class="journey-layout">
 
-      </details>
+        <!-- LEFT COLUMN: TOPIC NAVIGATION -->
+        <nav class="journey-nav" aria-label="Wheelchair journey topics">
 
-        <details>
-        <summary>3. Customize your wheelchair</summary>
-        <p>
-          Your wheelchair should fit your needs. Your team can help you choose seating, controls, and other features that support your comfort and independence.
-          </p>
-          <h4>Ask your care team:</h4>
-          <ul>
-            <li>What features might help me?</li>
-            <li>Can these features be changed later?</li>
-          </ul>
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="mobility-topic"
+                    aria-controls="mobility-topic"
+                    aria-pressed="true">
 
-         <h3>People on your care team</h3>
-        <ul id = "custom-care-team"></ul>
-      </details>
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-comments"></i>
+                </span>
 
-        <details>
-        <summary>4. Prepare your home</summary>
-          <p>
-            Your team can check whether your wheelchair will fit through doorways and move around your home. You may need to make some changes before it arrives.
-            </p>
-            <h4>Ask your care team:</h4>
-            <ul>
-              <li>What changes might my home need?</li>
-              <li>Is financial help available?</li>
-            </ul>
-         <h3>People on your care team</h3>
-        <ul id = "home-care-team"></ul>
-      </details>
+                <span class="journey-tab-text">
+                    Talking about mobility
+                    <span class="journey-indicator"
+                          id="mobility-indicator" hidden></span>
+                </span>
+            </button>
 
-        <details>
-        <summary>5. Ordering and coverage</summary>
-        <p>
-            Your care team and equipment supplier handle much of the paperwork. Your insurance may need to review the request before approving coverage.
-            </p>
-            <h4>Ask your care team:</h4>
-            <ul>
-              <li>Is any paperwork missing?</li>
-              <li>How much might I need to pay?</li>
-            </ul>
-         <h3>People on your care team</h3>
-        <ul id = "order-care-team"></ul>
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="eval-topic"
+                    aria-controls="eval-topic"
+                    aria-pressed="false">
 
-        <h3>Equipment requests on record</h3>
-        <ul id="order-list"></ul>
-      </details>
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </span>
 
-        <details>
-        <summary>6. Delivery and training</summary>
-        <p>
-            When your wheelchair arrives, your team can adjust it to fit you and teach you and your caregiver how to use it safely.
-            </p>
-            <h4>Ask your care team:</h4>
-            <ul>
-              <li>Who can help if something breaks?</li>
-              <li>Who should I contact if my chair needs adjustments?</li>
-            </ul>
-        <h3>People on your care team:</h3>
-        <ul id = "delivery-care-team"></ul>
-      </details>
+                <span class="journey-tab-text">
+                    Finding your wheelchair
+                    <span class="journey-indicator"
+                          id="eval-indicator" hidden></span>
+                </span>
+            </button>
+
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="custom-topic"
+                    aria-controls="custom-topic"
+                    aria-pressed="false">
+
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+
+                <span class="journey-tab-text">
+                    Making it your own
+                </span>
+            </button>
+
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="home-topic"
+                    aria-controls="home-topic"
+                    aria-pressed="false">
+
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+
+                <span class="journey-tab-text">
+                    Getting your home ready
+                </span>
+            </button>
+
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="order-topic"
+                    aria-controls="order-topic"
+                    aria-pressed="false">
+
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-file-lines"></i>
+                </span>
+
+                <span class="journey-tab-text">
+                    Ordering and coverage
+                    <span class="journey-indicator"
+                          id="order-indicator" hidden></span>
+                </span>
+            </button>
+
+            <button class="journey-tab"
+                    type="button"
+                    data-topic="delivery-topic"
+                    aria-controls="delivery-topic"
+                    aria-pressed="false">
+
+                <span class="journey-icon" aria-hidden="true">
+                    <i class="fa-solid fa-truck"></i>
+                </span>
+
+                <span class="journey-tab-text">
+                    Delivery and training
+                </span>
+            </button>
+
+        </nav>
 
 
+        <!-- RIGHT COLUMN: EDUCATION AND PERSONALIZED RECORDS -->
+        <div class="journey-content">
+
+            <!-- TOPIC 1 -->
+            <section class="journey-panel" id="mobility-topic">
+
+                <h3>Talking about your mobility</h3>
+
+                <p class="journey-education">
+                    If walking or daily tasks are becoming harder,
+                    talk with your care team early. They can help
+                    you explore your mobility options and decide
+                    whether a power wheelchair is right for you.
+                </p>
+                <div class="sage-panel journey-next" id="mobility-next"></div>
+
+                 <div class="journey-people">
+                    <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="mobility-care-team"></ul>
+                </div>
+
+                <div class="journey-records journey-referrals">
+                    <h4>
+                        <i class="fa-solid fa-calendar-days"
+                           aria-hidden="true"></i>
+                        Appointments with these team members
+                    </h4>
+
+                    <ul id="mobility-appt-list"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>When should I start exploring a wheelchair?</li>
+                        <li>Can I borrow equipment while I wait?</li>
+                        <li>Who should I contact if my mobility changes?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- TOPIC 2 -->
+            <section class="journey-panel" id="eval-topic" hidden>
+
+                <h3>Finding the right wheelchair for you</h3>
+
+                <p class="journey-education">
+                    Your therapists and equipment specialist
+                    can help you find a chair that fits your needs
+                    and supports your comfort and independence.
+                </p>
+                <div class="sage-panel journey-next" id="eval-next"></div>
+
+                 <div class="journey-people">
+                    <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="eval-care-team"></ul>
+                </div>
+
+                <div class="journey-records">
+                    <h4>
+                        <i class="fa-solid fa-calendar-days"
+                           aria-hidden="true"></i>
+                        Appointments with these team members
+                    </h4>
+
+                    <ul id="eval-appt-list"></ul>
+                </div>
+
+                <div class="journey-records">
+                    <h4>
+                        <i class="fa-solid fa-file-lines"
+                           aria-hidden="true"></i>
+                        Referrals on record
+                    </h4>
+
+                    <ul id="eval-referral-list"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>What should I bring to my evaluation?</li>
+                        <li>Can my wheelchair adapt as my needs change?</li>
+                        <li>What happens after my evaluation?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- TOPIC 3 -->
+            <section class="journey-panel" id="custom-topic" hidden>
+
+                <h3>Making your wheelchair your own</h3>
+
+                <p class="journey-education">
+                    Your wheelchair should fit your life.
+                    Your team can help you explore seating,
+                    controls and other features that support
+                    your comfort and daily activities.
+                </p>
+                <div class="sage-panel journey-next" id="custom-next"></div>
+
+                <div class="journey-people">
+                   <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="custom-care-team"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>What features might help me?</li>
+                        <li>Can these features be changed later?</li>
+                        <li>Which features may help as my needs change?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- TOPIC 4 -->
+            <section class="journey-panel" id="home-topic" hidden>
+
+                <h3>Getting your home ready</h3>
+
+                <p class="journey-education">
+                    Your team can help you consider doorways,
+                    room layouts and other changes that may
+                    make moving around your home easier.
+                </p>
+                <div class="sage-panel journey-next" id="home-next"></div>
+
+                <div class="journey-people">
+                    <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="home-care-team"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>What changes might my home need?</li>
+                        <li>Is financial help available?</li>
+                        <li>Who can help me plan changes to my home?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- TOPIC 5 -->
+            <section class="journey-panel" id="order-topic" hidden>
+
+                <h3>Ordering and understanding coverage</h3>
+
+                <p class="journey-education">
+                    Your care team and equipment supplier can
+                    help you understand the paperwork, costs
+                    and insurance review involved in getting
+                    your wheelchair.
+                </p>
+                <div class="sage-panel journey-next" id="order-next"></div>
+
+                <div class="journey-people">
+                    <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="order-care-team"></ul>
+                </div>
+
+                <div class="journey-records">
+                    <h4>
+                        <i class="fa-solid fa-wheelchair"
+                           aria-hidden="true"></i>
+                        Equipment requests on record
+                    </h4>
+
+                    <ul id="order-list"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>Is any paperwork missing?</li>
+                        <li>How much might I need to pay?</li>
+                        <li>Who should I contact for an update?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- TOPIC 6 -->
+            <section class="journey-panel" id="delivery-topic" hidden>
+
+                <h3>Getting to know your new wheelchair</h3>
+
+                <p class="journey-education">
+                    When your wheelchair arrives, your team can
+                    adjust it to fit you and help you and your
+                    caregivers learn how to use it safely.
+                </p>
+                <div class="sage-panel journey-next" id="delivery-next"></div>
+
+                <div class="journey-people">
+                    <h4>
+                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
+                      Who can help you?
+                    </h4>
+                    <ul id="delivery-care-team"></ul>
+                </div>
+
+                <div class="journey-questions">
+                    <h4>
+                        <i class="fa-solid fa-comments"
+                           aria-hidden="true"></i>
+                        Questions you might want to ask
+                    </h4>
+
+                    <ul>
+                        <li>Who can help if something breaks?</li>
+                        <li>Who should I contact if my chair needs adjustments?</li>
+                        <li>What should I do if I need more training?</li>
+                    </ul>
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+  <a class="journey-source-card"
+   href="https://www.youralsguide.com/qualifying-and-ordering.html">
+
+    <span class="journey-icon" aria-hidden="true">
+        <i class="fa-solid fa-book-open"></i>
+    </span>
+
+    <span class="card-content">
+        Learn more about getting a wheelchair from <strong>Your ALS Guide</strong>
+    </span>
+
+    <i class="fa-solid fa-arrow-up-right-from-square"
+       aria-hidden="true"></i>
+  </a>
+
+</section>
+
+    <!-- Patient-facing clinical overview -->
+    <section class="app-view" id="record" hidden>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Health Summary</h2></div>
+      <div class="identity-card"><div class="identity-main"><h3 id="identity-name"></h3><p id="identity"></p><p id="identity-condition"></p></div><div class="two-columns safety-grid"><div class="privacy-notice"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Allergies</h3><ul id="allergies" class="plain-list"></ul></div><div class="sage-panel"><h3>Code status</h3><p id="code-status"></p></div></div></div>
+      <h3>Daily care and assistance</h3><div id="daily-care" class="surface daily-care"></div>
+      <div class="two-columns health-columns"><div class="surface"><h3>Conditions</h3><ul class="plain-list" id="problems"></ul><h3>Medications</h3><ul class="plain-list" id="medications"></ul><h3>Recent results</h3><ul class="plain-list" id="results"></ul><h3>Immunizations</h3><ul class="plain-list" id="immunizations"></ul></div><div class="surface"><h3>Key care contacts</h3><ul class="plain-list" id="health-contacts"></ul><button id="health-care" class="secondary-action" type="button">View care team</button><h3>Care plan and preferences</h3><ul class="plain-list" id="care-plans"></ul><h3>Advance directives</h3><ul class="plain-list" id="directives"></ul></div></div>
+      <button id="health-share" class="secondary-action rose-action" type="button"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Share My Records</button>
+      <p class="muted">This summary reflects available records and may be incomplete. Confirm current care needs with the patient and their care team.</p>
     </section>
-
-    <!-- patient summary section -->
-    <section class = "app-view" id="record" hidden>
-
-      <!-- back button -->
-        <p><button class="back-button" type="button">BACK</button></p>
-
-      <h2>Patient</h2>
-      <p id="identity"></p>
-
-      <h2>Problems</h2>
-      <ul id="problems"></ul>
-      <h2>Allergies</h2>
-      <ul id="allergies"></ul>
-      <h2>Medications</h2>
-      <ul id="medications"></ul>
-      <h2>Immunizations</h2>
-      <ul id="immunizations"></ul>
-      <h2>Results</h2>
-      <ul id="results"></ul>
-    </section>
-
-    <p id="error" class="error" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="basic-signin" hidden><a class="secondary-action" href="./launch.html?basic=1">Try sign-in with basic read access</a></p>
   </main>
-  <script>
-
-// --------------- JAVASCRIPT -----------------------
-    var params = new URLSearchParams(location.search);
-    var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
-    var summary = null;
-    var journeyOrigin = "dash-view";
-
-    //once authenticated and authorized, run this code:
-    FHIR.oauth2.ready()
-      .then(loadSummary)
-      .then(showDashboard)
-      //.then(showSummary)
-      .catch(function (error) {
-        if (cameBackFromAuth) showError(error);
-      });
-
-// ---------------BUTTONS----------------------
-    //health summary button
-    document.getElementById("summary-button").addEventListener("click", function(event){
-      showSummary(summary);
-    });
-
-    //care team button
-    document.getElementById("care-button").addEventListener("click", function(event){
-      showCareTeam(summary);
-    });
-
-    //share records button
-    document.getElementById("records-button").addEventListener("click", function(event){
-      showShareRecords(summary);
-    });
-
-    //appts button
-    document.getElementById("appts-button").addEventListener("click", function(event){
-      showAppts(summary);
-    });
-
-    //equip button
-    document.getElementById("equip-button").addEventListener("click", function(event){
-      showEquips(summary);
-    });
-
-    //go to explore from dashboard button
-    document.getElementById("journey-button").addEventListener("click", function(event){
-      journeyOrigin = "dash-view";
-      showExplore(summary);
-    });
-
-    //back button
-    const backButtons = document.querySelectorAll('.back-button');
-    backButtons.forEach(function(button) {
-      if (button.id === "back-equip"){
-        button.addEventListener("click", function(event) {
-          if (journeyOrigin === "equips-view"){
-            showEquips(summary);
-          }
-          else{
-            showDashboard(summary);
-          }
-        });
-      }
-      else{
-        button.addEventListener("click", function(event) {
-        showDashboard(summary);
-      });
-      }
-    });
-
-    //explore more equipment button
-    document.getElementById("explore-equip").addEventListener("click", function(event){
-      journeyOrigin = "equips-view";
-      showExplore(summary); 
-    }
-  );
-
-    //sign out button
-    document.getElementById("sign-out").addEventListener("click", function (event) {
-      event.preventDefault();
-      sessionStorage.clear();
-      location.href = "./";
-    });
-
-    //share button
-    document.getElementById("share").addEventListener("click", function () {
-      createHealthLink(summary).catch(function (error) {
-        document.getElementById("share-status").textContent = error.message || String(error);
-      });
-    });
-
-    // The sandbox does not implement Patient/$summary. These reads are the
-    // sections of an International Patient Summary, scoped to the signed-in patient.
-    function loadSummary(client) {
-      var id = client.patient.id;
-      return Promise.all([
-        client.patient.read(),
-        search(client, "Condition", id),
-        search(client, "AllergyIntolerance", id),
-        search(client, "MedicationRequest", id),
-        search(client, "Immunization", id),
-        search(client, "Observation", id),
-        search(client, "CareTeam", id),
-        search(client, "Appointment", id),
-        search(client, "ServiceRequest", id),
-        search(client, "DeviceUseStatement", id),
-        search(client, "DeviceRequest", id)
-      ]).then(function (rows) {
-        summary = {
-          patient: rows[0],
-          problems: rows[1],
-          allergies: rows[2],
-          medications: rows[3],
-          immunizations: rows[4],
-          results: rows[5],
-          careteam: rows[6],
-          appointment: rows[7],
-          servicerequest: rows[8],
-          deviceuse: rows[9],
-          devicerequest: rows[10]
-        };
-        return summary;
-      });
-    }
-
-    var retrievalStatus = {};
-    //SEARCH FUNCTION
-    function search(client, type, patientId) {
-      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
-        .then(function (bundle) {
-          retrievalStatus[type] = "success";
-          return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
-        })
-        .catch(function () { 
-          retrievalStatus[type] = "error";
-          return []; });
-    }
-
-    //test in http://127.0.0.1:8000/index.html
-
-    function showView(viewId){
-      const appViewElements = document.querySelectorAll(".app-view");
-        appViewElements.forEach(function(section) {
-          section.hidden = true;
-
-          if (section.id === viewId){
-            section.hidden = false;
-          }
-        });
-        document.getElementById("sign-out").hidden =
-          viewId === "signed-out";
-    }
-
-  // ------------------SHOW PAGE FUNCTIONS ----------------------
-    //function to show dashboard
-    function showDashboard(data){
-      showView("dash-view");
-      console.log(retrievalStatus);
-       var patient = data.patient; 
-       var patientName = formatWelcomeName(patient);
-       if (patientName == ""){
-        document.getElementById("welcome").textContent = "Welcome!";
-       } else{
-        document.getElementById("welcome").textContent = "Welcome" + ", " + patientName + "!";
-       }
-
-      var upcomingAppts = getUpcomingAppointments(data.appointment);
-
-      var nextApptInfo = document.getElementById("next-appt-info");
-      var nextApptDate = document.getElementById("next-appt-date");
-      var nextApptStatus = document.getElementById("next-appt-status");
-
-      // Reset appointment details
-      nextApptDate.textContent = "";
-      nextApptStatus.textContent = "";
-      nextApptStatus.hidden = true;
-
-      if (retrievalStatus["Appointment"] === "error") {
-          nextApptInfo.textContent = "Unable to retrieve appointments";
-      }
-      else if (!upcomingAppts.length) {
-          nextApptInfo.textContent = "No upcoming appointments";
-      }
-      else {
-          var nextAppt = upcomingAppts[0];
-
-          nextApptInfo.textContent =
-              nextAppt.description || "Appointment";
-
-          nextApptDate.textContent =
-              formatAppointmentDate(nextAppt.start);
-
-          nextApptStatus.textContent =
-              formatAppointmentStatus(nextAppt.status);
-
-          nextApptStatus.hidden = false;
-      }
-    }  
-
-    //function to show care team page
-    function showCareTeam(data){
-      showView("team");
-
-      var members = []; //empty array
-
-      //iterate over each CareTeam
-      data.careteam.forEach(function(team){ 
-        //iterate over each participant in that team
-        (team.participant || []).forEach(function(participant) {
-          members.push(participant); //adds to a single array
-        });
-      });
-
-      //displays each participant
-      fillList("care-team-list", members, function(item){
-        var role = codeText((item.role || [])[0]) || "Role not recorded";
-        var name = (item.member && item.member.display) || "Name not recorded";
-
-        return role + ": " + name;
-      }, "CareTeam");
-    }
-
-    //function to show share records page
-    function showShareRecords(data){
-      showView("records-view");
-    }
-
-    //function to show appts page
-    function showAppts(data){
-      showView("appts-view");
-      var now = new Date(); //current date and time
-
-      var upcomingAppts = getUpcomingAppointments(data.appointment);
-
-     //past appointments
-      var pastAppts = data.appointment.filter(item => 
-        item.start &&
-        (item.status === "fulfilled" ||
-        item.status === "noshow") &&
-        new Date(item.start) < now
-      );
-
-      //all other appointments
-      var otherAppts = data.appointment.filter(item => 
-        !upcomingAppts.includes(item) &&
-        !pastAppts.includes(item)
-      );
-
-      fillList("upcoming-appt-list", upcomingAppts, appointmentLabel, "Appointment");
-      fillList("past-appt-list", pastAppts, appointmentLabel, "Appointment");
-      fillList("other-appt-list", otherAppts, appointmentLabel, "Appointment");
-      fillList("referral-list", data.servicerequest, serviceRequestLabel, "ServiceRequest");
-    }
-
-    //function to show equip page
-    function showEquips(data){
-      showView("equips-view");
-      
-      //displays current devices in use
-      fillList("current-equip", data.deviceuse, function(item){
-        var deviceDisplay = (item.device && item.device.display)
-          || "Device not specified";
-        return deviceDisplay + " - " + 
-          formatRequestStatus(item.status);
-      }, "DeviceUseStatement");
-
-      fillList("equip-request", data.devicerequest, function(item){
-        return deviceRequestName(item) + " - " + 
-          formatRequestStatus(item.status) + " - " + 
-          formatRequestIntent(item.intent);
-      }, "DeviceRequest");
-    }
-
-    //------------FORMATTING HELPER FUNCTIONS--------------- 
-    //helper functions for explore page
-    function filterCareTeam(members, roles) {
-      return members.filter(function(item) {
-          return (item.role || []).some(function(role) {
-            return roles.includes(codeText(role).toLowerCase().trim());
-          });
-      });
-    }
-
-    function appointmentsWithMembers(appointments, members){
-      //members = array of relevant care team people
-      //.map() transforms each participant object into its reference string
-      //&& prevents us from accessing a missing member object
-      //.filter(Boolean) removes empty or undefined references
-      var memberReferences = members
-        .map(item => item.member && item.member.reference)
-        .filter(Boolean);
-      
-      return appointments.filter(function(appt){
-        //determine whether to keep this appointment
-        return (appt.participant || []).some(function(participant){
-          //determine whether this participant matches
-            return participant.actor &&
-              memberReferences.includes(participant.actor.reference);
-        });
-      });
-    }
-
-    function careTeamLabel(item) {
-      var role = codeText((item.role || [])[0]) || "Role not recorded";
-      var name = (item.member && item.member.display) || "Name not recorded";
-      return role + ": " + name;
-    }
-
-    //date + time formatting function
-    function formatAppointmentDate(dateString){
-        if (!dateString) {
-            return "Date not recorded";
-        } //checks whether the date is missing or empty
-        else {
-            var date = new Date(dateString);
-            if (Number.isNaN(date.getTime())) {
-                return "Date unavailable";
-            }
-            return date.toLocaleString("en-US", {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-                timeZoneName: "short"
-            });
-        }
-    }
-
-    //appointment status formatting function
-    function formatAppointmentStatus(status) {
-      var readableLabels = {
-          booked: "Scheduled",
-          fulfilled: "Completed",
-          cancelled: "Cancelled",
-          proposed: "Proposed",
-          pending: "Awaiting confirmation",
-          noshow: "Missed appointment",
-          arrived: "Arrived",
-          "checked-in": "Checked in",
-          waitlist: "On waiting list",
-          "entered-in-error": "Record entered in error"
-      };
-
-    return readableLabels[status] || status || "Status not recorded";
-    //if value is not found at status, return status. if no status, status not recorded
-  }
-
-    //function to show appointment labels
-    function appointmentLabel(item) {
-      return (item.description || "Appointment") +
-       " — " + formatAppointmentDate(item.start) +
-      " — " + formatAppointmentStatus(item.status);
-    }
-
-    //function to show device requests
-    function deviceRequestName(item) {
-      return codeText(item.codeCodeableConcept) ||
-        (item.codeReference && item.codeReference.display) ||
-        "Device not specified";
-    }
-
-    //function for Request Status (Referrals)
-    function formatRequestStatus(status){
-        var readableStatus = {
-            active: "Active",
-            draft: "Draft",
-            "on-hold": "On hold",
-            revoked: "Cancelled",
-            completed: "Completed",
-            "entered-in-error": "Record entered in error",
-            unknown: "Unknown"
-        };
-        return readableStatus[status] || status || "Status not recorded";
-    }
-
-    //function for Request Intent for referrals
-    function formatRequestIntent(intent){
-        var readableIntent = {
-            proposal: "Proposal",
-            plan: "Plan",
-            order: "Order"
-        };
-        return readableIntent[intent] || intent || "Intent not recorded";
-    }
-
-    //function to show referrals
-    function serviceRequestLabel(item){
-      //return service name, status, and intent
-      return (codeText(item.code) || "Service not specified") + 
-      " - " + formatRequestStatus(item.status) + 
-      " - " + formatRequestIntent(item.intent);
-    }
-
-    //helper function for upcoming appointment filter
-    function getUpcomingAppointments(appointments){
-      //get current date
-      var now = new Date(); 
-
-      //filter the appointments
-      var upcomingAppts = appointments.filter(item =>
-        item.start &&
-        item.status === "booked" &&
-        new Date(item.start) > now
-      );
-      upcomingAppts.sort((a,b)=>
-        //compares two appointments chronologically 
-        //compares their start dates
-        new Date(a.start) - new Date(b.start)
-    );
-      return upcomingAppts;
-    }
-
-    // function to explore wheelchair equipment page
-   function showExplore(data) {
-    showView("explore-view");
-
-    // Collect all care team participants
-    var members = [];
-
-    data.careteam.forEach(function(team) {
-      (team.participant || []).forEach(function(participant) {
-        members.push(participant);
-      });
-    });
-
-    // STAGE 1: Discuss mobility needs
-    var mobilityMembers = filterCareTeam(members,[
-       "neurologist",
-        "primary care physician",
-        "primary care provider",
-        "care coordinator",
-        "nurse care coordinator"
-    ]);
-
-    fillList("mobility-care-team", mobilityMembers, careTeamLabel, "CareTeam");
-
-    var mobilityAppts = appointmentsWithMembers(
-      data.appointment, mobilityMembers
-    );
-
-    fillList("mobility-appt-list", mobilityAppts, appointmentLabel, "Appointment");
-
-    // STAGE 2: Mobility and seating evaluation
-    var evalMembers = filterCareTeam(members, [
-        "physical therapist",
-        "occupational therapist",
-        "assistive technology professional"
-      ]);
-
-    fillList("eval-care-team", evalMembers, careTeamLabel, "CareTeam");
-    
-    var evalAppts = appointmentsWithMembers(
-      data.appointment, evalMembers
-    );
-
-    fillList("eval-appt-list", evalAppts, appointmentLabel, "Appointment");
-
-    var evalReferrals = data.servicerequest.filter(item =>
-      /wheelchair|mobility|seating/i.test(codeText(item.code))
-    );
-
-    fillList("eval-referral-list", evalReferrals, serviceRequestLabel, "ServiceRequest");
-
-    // STAGE 3: Customize wheelchair
-    fillList("custom-care-team",
-      filterCareTeam(members, [
-        "physical therapist",
-        "occupational therapist",
-        "assistive technology professional"
-      ]),
-      careTeamLabel, "CareTeam"
-    );
-
-    // STAGE 4: Prepare home
-    fillList("home-care-team",
-      filterCareTeam(members, [
-        "occupational therapist",
-        "assistive technology professional"
-      ]),
-      careTeamLabel, "CareTeam"
-    );
-
-    // STAGE 5: Ordering and coverage
-    fillList("order-care-team",
-      filterCareTeam(members, [
-        "neurologist",
-        "primary care physician",
-        "primary care provider",
-        "care coordinator",
-        "nurse care coordinator",
-        "social worker"
-      ]),
-      careTeamLabel, "CareTeam"
-    );
-
-    var wheelchairRequests = data.devicerequest.filter(item =>
-      /wheelchair/i.test(deviceRequestName(item))
-    );
-
-    fillList("order-list", wheelchairRequests, function(item) {
-      return deviceRequestName(item) +
-        " — " + (item.status || "Status not recorded") +
-        " (" + (item.intent || "Intent not recorded") + ")";
-    }, "DeviceRequest");
-
-    // STAGE 6: Delivery and training
-    fillList("delivery-care-team",
-      filterCareTeam(members, [
-        "physical therapist",
-        "occupational therapist",
-        "assistive technology professional"
-      ]),
-      careTeamLabel, "CareTeam"
-    );
-  }
-
-    //function to show patient summary
-    function showSummary(data) {
-      showView("record");
-      var patient = data.patient;
-      document.getElementById("identity").textContent = [
-        formatName(patient),
-        patient.gender || "gender not recorded",
-        patient.birthDate || "birth date not recorded",
-        formatAge(patient.birthDate)
-      ].join(" · ");
-      fillList("problems", data.problems, function (item) { return codeText(item.code); }, "Condition");
-      fillList("allergies", data.allergies, function (item) { return codeText(item.code); }, "AllergyIntolerance");
-      fillList("medications", data.medications, medicationName, "MedicationRequest");
-      fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); }, "Immunization");
-      fillList("results", data.results, resultLine, "Observation");
-    }
-
-    function fillList(id, items, label, resourceType) {
-      var list = document.getElementById(id);
-      list.textContent = "";
-
-      //Handle unsuccessful searches or empty records
-      if (retrievalStatus[resourceType] === "error" || !items.length) {
-        var empty = document.createElement("li");
-
-        if (retrievalStatus[resourceType] === "error") {
-          empty.textContent = "Unable to retrieve records";
-        } else {
-          empty.textContent = "No records found";
-        }
-        list.appendChild(empty);
-        return;
-      }
-
-      items.forEach(function(item) {
-        var li = document.createElement("li");
-        li.textContent = label(item) || "Unnamed";
-        list.appendChild(li);
-      });
-    }
-
-    // SMART Health Link: encrypt the IPS, host it on the public SHL demo API,
-    // then put that short manifest URL in the link. Spec:
-    // https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html
-    async function createHealthLink(data) {
-      var status = document.getElementById("share-status");
-      status.textContent = "Encrypting the summary…";
-      var jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
-      var bundle = ipsBundle(data);
-      var keyBytes = crypto.getRandomValues(new Uint8Array(32));
-      var key = base64url(keyBytes);
-      var token = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(bundle)))
-        .setProtectedHeader({ alg: "dir", enc: "A256GCM", cty: "application/fhir+json" })
-        .encrypt(keyBytes);
-
-      status.textContent = "Hosting the encrypted file…";
-      var created = await fetch("https://api.vaxx.link/api/shl", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: "{}"
-      });
-      if (!created.ok) throw new Error("Could not create a health link (" + created.status + ").");
-      var shl = await created.json();
-      var uploaded = await fetch("https://api.vaxx.link/api/shl/" + encodeURIComponent(shl.id) + "/file", {
-        method: "POST",
-        headers: {
-          "content-type": "application/fhir+json",
-          authorization: "Bearer " + shl.managementToken
-        },
-        body: token
-      });
-      if (!uploaded.ok) throw new Error("Could not host the encrypted summary (" + uploaded.status + ").");
-
-      var payload = {
-        url: "https://api.vaxx.link/api/shl/" + shl.id,
-        key: key,
-        label: "International Patient Summary"
-      };
-      var shlink = "shlink:/" + base64url(JSON.stringify(payload));
-      var viewer = "https://viewer.tcpdev.org/shlink.html#" + shlink;
-
-      var box = document.getElementById("share-link");
-      box.hidden = false;
-      box.value = viewer;
-      await drawQr(viewer);
-      status.textContent = "Scan this code, or copy the link.";
-    }
-
-    function drawQr(text) {
-      var holder = document.getElementById("qr");
-      holder.style.display = "block";
-      holder.textContent = "";
-      new QRCode(holder, {
-        text: text,
-        width: 240,
-        height: 240,
-        correctLevel: QRCode.CorrectLevel.L
-      });
-    }
-
-    function ipsBundle(data) {
-      var patient = data.patient;
-      var entries = [entry(patient)];
-      var problems = data.problems.map(entry);
-      var allergies = data.allergies.map(entry);
-      var medications = data.medications.map(entry);
-      var immunizations = data.immunizations.map(entry);
-      var results = data.results.map(entry);
-      entries = entries.concat(problems, allergies, medications, immunizations, results);
-
-      var composition = {
-        resourceType: "Composition",
-        status: "final",
-        type: loinc("60591-5", "Patient summary Document"),
-        subject: { reference: "urn:uuid:" + patient.id },
-        date: new Date().toISOString(),
-        title: "International Patient Summary",
-        author: [{ display: "SMART Patient App" }],
-        section: [
-          section("Problems", "11450-4", problems),
-          section("Allergies and intolerances", "48765-2", allergies),
-          section("Medications", "10160-0", medications),
-          section("Immunizations", "11369-6", immunizations),
-          section("Results", "30954-2", results)
-        ]
-      };
-      entries.unshift(entry(composition));
-
-      return {
-        resourceType: "Bundle",
-        type: "document",
-        timestamp: new Date().toISOString(),
-        entry: entries
-      };
-    }
-
-    function entry(resource) {
-      if (!resource.id) resource.id = crypto.randomUUID();
-      return { fullUrl: "urn:uuid:" + resource.id, resource: resource };
-    }
-
-    function section(title, code, entries) {
-      var section = { title: title, code: loinc(code, title) };
-      if (entries.length) {
-        section.entry = entries.map(function (item) { return { reference: item.fullUrl }; });
-      } else {
-        section.emptyReason = { text: "No information available" };
-      }
-      return section;
-    }
-
-    function loinc(code, display) {
-      return { coding: [{ system: "http://loinc.org", code: code, display: display }] };
-    }
-
-    function codeText(codeable) {
-      if (!codeable) return "";
-      if (codeable.text) return codeable.text;
-      var coding = (codeable.coding || [])[0];
-      return (coding && (coding.display || coding.code)) || "";
-    }
-
-    function medicationName(resource) {
-      return codeText(resource.medicationCodeableConcept)
-        || (resource.medicationReference && resource.medicationReference.display)
-        || "Medication";
-    }
-
-    function resultLine(resource) {
-      var name = codeText(resource.code) || "Result";
-      var quantity = resource.valueQuantity;
-      if (quantity && quantity.value != null) {
-        return name + ": " + quantity.value + (quantity.unit ? " " + quantity.unit : "");
-      }
-      if (resource.valueString) return name + ": " + resource.valueString;
-      return name;
-    }
-
-    function formatName(patient) {
-      //takes the patient.name and checks if it's array. if yes, sets it to empty array
-      //filters by item in names array aka [Abdul, LastName]
-      var names = Array.isArray(patient.name) ? patient.name : [];
-      var name = names.filter(function (item) { return item.use === "official"; })[0] || names[0]; //OR operator
-      if (!name) return "Name not recorded";
-      if (name.text) return name.text;
-      var given = Array.isArray(name.given) ? name.given.join(" ") : "";
-      return (given + " " + (name.family || "")).trim() || "Name not recorded"; //returns a string, given name + family name or given name or Name not recorded
-    }
-
-    //helper function for welcome name
-    function formatWelcomeName(patient){
-       var names = Array.isArray(patient.name) ? patient.name : [];
-      var name = names.filter(function (item) { return item.use === "official"; })[0] || names[0]; //OR operator
-      if (!name) return "";
-      var given = Array.isArray(name.given) ? name.given[0] : "";
-      return given || ""; 
-    }
-
-    //helper function for formatting age
-    function formatAge(birthDate) {
-      if (!birthDate) return "age not recorded";
-      var parts = birthDate.split("-");
-      var year = Number(parts[0]);
-      var month = Number(parts[1] || 1) - 1;
-      var day = Number(parts[2] || 1);
-      var today = new Date();
-      var age = today.getFullYear() - year;
-      if (today.getMonth() < month || (today.getMonth() === month && today.getDate() < day)) age -= 1;
-      return age + " years";
-    }
-
-    function base64url(value) {
-      var bytes = typeof value === "string" ? new TextEncoder().encode(value) : value;
-      var binary = "";
-      bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
-      return btoa(binary).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-    }
-
-    function showError(error) {
-      var node = document.getElementById("error");
-      node.hidden = false;
-      node.textContent = (error && error.message) || String(error);
-    }
-  </script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

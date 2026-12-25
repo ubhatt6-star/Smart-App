@@ -373,10 +373,10 @@ body::before {
     color: var(--evergreen);
 }
 
-#next-appt-date {
+#dash-view #next-appt-date {
     font-size: 1rem;
     line-height: 1.4;
-    margin: 0.5rem 0;
+    margin: 0.35rem 0 0.5rem;
 }
 
 #next-appt-date:empty {
@@ -413,9 +413,365 @@ body::before {
     color: var(--burgundy);
 }
 
+/* ========================================
+   10. SHARED PAGE NAVIGATION
+   ======================================== */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.5rem 1rem;
+    background-color: var(--white);
+    color: var(--evergreen);
+    border: 1px solid var(--sage);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    background-color: var(--pale-sage);
+}
+
 
 /* ========================================
-   10. RESPONSIVE LAYOUT
+   11. POWER WHEELCHAIR JOURNEY
+   ======================================== */
+
+/* Keep the back control above the heading, without a
+   separate paragraph margin or unnecessary top padding. */
+main:has(> #explore-view:not([hidden])) {
+    padding-top: 0.1rem;
+}
+
+.journey-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin: 0 0 0.35rem;
+}
+
+#explore-view h2 {
+    color: var(--evergreen);
+    font-size: 1.8rem;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.journey-heading .back-button {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0.5rem 0.65rem;
+}
+
+.journey-heading .back-button:hover {
+    background-color: var(--pale-sage);
+}
+
+.journey-intro {
+    margin: 0 0 0.875rem;
+    line-height: 1.5;
+}
+
+/* Desktop: independent topic navigation and reading pane. */
+
+.journey-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.journey-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.journey-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 76px;
+    padding: 0.75rem;
+    background-color: var(--pale-sage);
+    color: var(--evergreen);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.journey-tab:hover {
+    background-color: #D5E3D8;
+}
+
+.journey-tab[aria-pressed="true"] {
+    background-color: var(--evergreen);
+    color: var(--white);
+    border-color: var(--evergreen);
+}
+
+.journey-tab[aria-pressed="true"]:hover {
+    background-color: var(--forest);
+}
+
+.journey-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--forest);
+    font-size: 1.1rem;
+}
+
+.journey-tab-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.journey-indicator {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--forest);
+}
+
+.journey-tab[aria-pressed="true"] .journey-indicator {
+    color: var(--pale-sage);
+}
+
+/* Reading area: keep normal document order and allow
+   content to grow at larger text sizes. */
+
+.journey-content {
+    min-width: 0;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.journey-panel {
+    padding: 1.5rem;
+    overflow-wrap: anywhere;
+}
+
+.journey-panel h3 {
+    color: var(--evergreen);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin: 0 0 0.65rem;
+}
+
+.journey-panel h4 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin: 0 0 0.4rem;
+    color: var(--evergreen);
+}
+
+.journey-panel h4 i {
+    margin-right: 0.3em;
+}
+
+.journey-education {
+    margin: 0 0 0.875rem;
+    padding-bottom: 0.75rem;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Care team: compact rows, role-first. */
+
+.journey-people {
+    margin: 0 0 0.875rem;
+}
+
+.journey-people ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.journey-people li {
+    padding: 0.375rem 0;
+}
+
+.journey-people li + li {
+    border-top: 1px solid var(--pale-sage);
+}
+
+.care-team-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.care-team-row .journey-icon {
+    width: 36px;
+    height: 36px;
+    background-color: var(--pale-sage);
+}
+
+.care-team-text {
+    min-width: 0;
+    line-height: 1.45;
+}
+
+.care-team-role {
+    display: block;
+    color: var(--evergreen);
+    font-weight: 500;
+}
+
+/* Record cards: appointments are sage. Referrals and
+   equipment requests are ivory, with explicit labels.
+   Target the list ID so misplaced classes cannot
+   accidentally turn an appointment ivory. */
+
+.journey-records {
+    background-color: var(--pale-sage);
+    color: var(--evergreen);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.journey-records:has(#eval-referral-list),
+.journey-records:has(#order-list) {
+    background-color: var(--ivory);
+    border-color: var(--border);
+}
+
+.journey-records ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.journey-records li {
+    padding: 0.25rem 0;
+}
+
+.journey-records li + li {
+    border-top: 1px solid var(--border);
+}
+
+.record-title {
+    display: block;
+    color: var(--evergreen);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.record-details {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0.25rem 0;
+}
+
+.record-status {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--evergreen);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.journey-records:has(#eval-referral-list) .record-status,
+.journey-records:has(#order-list) .record-status {
+    background-color: var(--pale-sage);
+}
+
+/* Questions: rose is reserved for conversation prompts. */
+
+.journey-questions {
+    background-color: var(--rose);
+    color: var(--burgundy);
+    border-radius: 10px;
+    padding: 0.875rem;
+    margin-top: 0.875rem;
+}
+
+.journey-questions h4 {
+    color: var(--burgundy);
+}
+
+.journey-questions ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.journey-questions li + li {
+    margin-top: 0.25rem;
+}
+
+/* Educational source: a full-size link rather than
+   a tiny text target. */
+
+.journey-source-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 64px;
+    margin-top: 0.875rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--ivory);
+    color: var(--evergreen);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.journey-source-card:hover {
+    background-color: var(--pale-sage);
+}
+
+.journey-source-card .journey-icon {
+    background-color: var(--pale-sage);
+}
+
+/* Mobile topic control */
+
+.journey-mobile-nav {
+    display: none;
+}
+
+#journey-select {
+    font: inherit;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.75rem;
+    color: var(--evergreen);
+    background-color: var(--white);
+    border: 1px solid var(--sage);
+    border-radius: 8px;
+}
+
+#journey-select:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   12. RESPONSIVE LAYOUT
    ======================================== */
 
 /* Tablets and smaller desktop windows */
@@ -472,9 +828,54 @@ body::before {
 
 }
 
+/* Journey navigation stays available on tall desktops.
+   Avoid sticky positioning when the viewport is short. */
+
+@media (min-width: 901px) and (min-height: 800px) {
+    .journey-nav {
+        position: sticky;
+        top: 1rem;
+    }
+}
+
+/* On narrow screens, use a native topic selector. */
+
+@media (max-width: 700px) {
+    .journey-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-nav {
+        display: none;
+    }
+
+    .journey-mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .journey-mobile-nav label {
+        font-weight: 600;
+        color: var(--evergreen);
+    }
+
+    #explore-view h2 {
+        font-size: 1.5rem;
+    }
+
+    .journey-panel {
+        padding: 1rem;
+    }
+
+    .journey-panel h3 {
+        font-size: 1.4rem;
+    }
+}
 
 /* ========================================
-   11. REDUCED MOTION ACCESSIBILITY
+   13. REDUCED MOTION ACCESSIBILITY
    ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,4 +884,194 @@ body::before {
         transition: none;
     }
 
+}
+
+/* ========================================
+   14. SHARED SUBPAGE COMPONENTS
+   ======================================== */
+h2,h3,h4 { color:var(--evergreen); line-height:1.3; }
+h2 { font-size:1.8rem; }
+h3 { font-size:1.26rem; margin:1rem 0 .65rem; }
+h4 { font-size:1.05rem; margin:.4rem 0; }
+p { overflow-wrap:anywhere; }
+button, input, select, textarea { font:inherit; }
+input, select, textarea { max-width:100%; }
+button:disabled { cursor:not-allowed; opacity:.6; }
+a { color:var(--forest); }
+a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--forest); outline-offset:3px; }
+.wordmark button { border:0; padding:0; color:inherit; background:transparent; text-align:left; min-height:48px; }
+.wordmark button:focus-visible { outline-color:var(--white); }
+.app-view > h3 { margin-top:1.2rem; }
+.page-heading { display:flex; flex-wrap:wrap; align-items:center; column-gap:1rem; margin-bottom:1rem; }
+.page-heading .back-button { flex-basis:auto; margin-right:100%; background:transparent; border-color:transparent; padding:.35rem .65rem; }
+.page-heading h2 { margin:.2rem 0; flex:1; min-width:min(100%,240px); }
+.page-heading .primary-action { width:auto; }
+.surface { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:1rem 1.2rem; min-width:0; overflow-wrap:anywhere; }
+.surface > :first-child { margin-top:0; }
+.surface > :last-child { margin-bottom:0; }
+.surface h3 + p, .surface h4 + p { margin-top:.35rem; }
+.surface h3:not(:first-child) { margin-top:1rem; }
+.primary-action,.secondary-action {
+    display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:48px; max-width:100%;
+    font:inherit; font-weight:600; padding:.65rem 1rem; border:1px solid var(--forest); border-radius:9px;
+    text-align:center; text-decoration:none; overflow-wrap:anywhere;
+}
+.primary-action { background:var(--evergreen); color:var(--white); }
+.primary-action:hover:not(:disabled) { background:var(--forest); }
+.secondary-action { background:var(--white); color:var(--evergreen); border-color:var(--border); }
+.secondary-action:hover { background:var(--pale-sage); }
+.compact-action { font-size:.95rem; padding:.4rem .75rem; }
+.action-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.75rem; }
+.action-row > * { flex:1 1 150px; }
+.sage-panel,.ivory-panel,.privacy-notice,.dark-panel { padding:.9rem 1rem; border-radius:10px; min-width:0; }
+.sage-panel { background:var(--pale-sage); color:var(--evergreen); }
+.ivory-panel { background:var(--ivory); border:1px solid var(--border); }
+.privacy-notice { background:var(--rose); color:var(--burgundy); }
+.privacy-notice h3,.privacy-notice h4 { color:var(--burgundy); }
+.dark-panel { background:var(--evergreen); color:var(--white); }
+.dark-panel h3 { color:var(--white); }
+.sage-panel > :first-child,.ivory-panel > :first-child,.privacy-notice > :first-child,.dark-panel > :first-child { margin-top:0; }
+.sage-panel > :last-child,.ivory-panel > :last-child,.privacy-notice > :last-child,.dark-panel > :last-child { margin-bottom:0; }
+.dark-panel .secondary-action { color:var(--white); background:transparent; border-color:var(--sage); }
+.dark-panel .secondary-action:hover { background:var(--forest); }
+.dark-panel button:focus-visible,.primary-action:focus-visible { outline:3px solid var(--forest); outline-offset:4px; }
+.dark-panel button:focus-visible { outline-color:white; }
+.record-list,.directory-list,.plain-list { list-style:none; padding:0; margin:.5rem 0 1rem; }
+.record-list,.directory-list { display:grid; gap:.75rem; }
+.plain-list li { padding:.48rem 0; }
+.plain-list li + li { border-top:1px solid var(--border); }
+.empty-state { padding:.65rem .8rem; border:1px solid var(--border); background:var(--white); border-radius:8px; color:var(--text); }
+.record-body { min-width:0; flex:1; }
+.record-title { overflow-wrap:anywhere; }
+.record-status { margin-top:.35rem; }
+.record-details { overflow-wrap:anywhere; }
+.person-heading { display:flex; align-items:center; gap:.85rem; }
+.person-heading h3,.person-heading p { margin:0; }
+.two-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.rose-action { background:var(--rose); color:var(--burgundy); border-color:#DCC0C5; }
+.rose-action:hover { background:#ECD4D8; }
+
+/* 15. Sign in and dashboard refinement */
+#signed-out { max-width:460px; margin:clamp(1rem,8vh,4rem) auto 0; text-align:center; }
+.welcome-card { padding:2rem; border:1px solid var(--border); border-radius:18px; background:var(--ivory); }
+.welcome-icon { width:80px; height:80px; background:var(--evergreen); border-radius:16px; }
+.welcome-icon::before { inset:14px; background:var(--white); }
+.welcome-wordmark { font-weight:400; font-size:1.9rem; line-height:1.25; color:var(--evergreen); margin:.75rem 0; }
+.brand-underline { width:64px; height:4px; background:var(--crimson); border-radius:4px; margin:0 auto 1.25rem; }
+.welcome-card .primary-action { width:100%; min-height:56px; margin:.65rem 0; }
+.welcome-card .muted,.demo-label { font-size:.9rem; }
+.dashboard-purpose { grid-column:1/-1; margin:-.55rem 0 0; font-size:1rem; line-height:1.45; }
+#dash-view #next-appt-status { margin-top:.4rem; }
+#dash-view #welcome { line-height:1.25; }
+
+/* 16. Provider directory */
+.provider-card { display:grid; grid-template-columns:auto minmax(0,3fr) minmax(0,2fr); gap:1rem; align-items:start; }
+.provider-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--pale-sage); color:var(--forest); }
+.provider-details h3 { margin:0; }
+.provider-details p { margin:.3rem 0; }
+.provider-contact { background:var(--pale-sage); padding:.5rem .8rem; border-radius:10px; color:var(--evergreen); }
+.contact-row { display:flex; align-items:center; gap:.65rem; min-height:48px; overflow-wrap:anywhere; }
+.contact-row + .contact-row { border-top:1px solid var(--border); }
+.small-icon { flex-shrink:0; }
+.contact-link { display:flex; align-items:center; min-height:48px; font-weight:600; }
+.selected-provider { outline:3px solid var(--forest); outline-offset:3px; }
+.care-team-row .care-team-text { flex:1; }
+.journey-next { margin-bottom:1rem; }
+
+/* 17. Appointments and equipment */
+.appointment-top { display:flex; align-items:flex-start; gap:1rem; }
+.calendar-date { background:var(--pale-sage); color:var(--evergreen); border-radius:10px; min-width:80px; padding:.65rem; display:flex; align-items:center; flex-direction:column; line-height:1.25; }
+.calendar-date strong { font-size:2rem; }
+.calendar-date span { font-size:.95rem; font-weight:600; }
+.appointment-card { display:grid; gap:.75rem; }
+.appointment-card .record-title { font-size:1.16rem; }
+.appointment-card .record-details { margin:.3rem 0; }
+.appointment-card .ivory-panel .record-body + .record-body { border-top:1px solid var(--border); padding-top:.5rem; margin-top:.5rem; }
+.visit-documents { border-top:1px solid var(--border); padding-top:.7rem; }
+.equipment-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:1rem; }
+.equipment-guide { display:grid; gap:1rem; align-content:start; padding-top:1rem; }
+.equipment-guide .secondary-action { width:100%; }
+#equipment-form { margin-bottom:1rem; }
+#equipment-form label { display:block; font-weight:600; margin:.75rem 0 .25rem; }
+#equipment-form select,#equipment-form input { width:100%; min-height:48px; border:1px solid var(--sage); border-radius:8px; padding:.5rem; background:var(--white); color:var(--text); }
+#equipment-form .action-row { margin-top:1rem; }
+
+/* 18. ALS care overview */
+.identity-card { border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+.identity-main { background:var(--evergreen); color:var(--white); padding:1rem 1.25rem; }
+.identity-main h3 { color:white; font-size:1.6rem; margin:0; }
+.identity-main p { margin:.3rem 0; }
+.safety-grid { gap:0; }
+.safety-grid > div { border-radius:0; }
+.safety-grid ul,.safety-grid p { margin:0; }
+.safety-grid .empty-state { background:transparent; border:0; padding:0; color:inherit; }
+.daily-care { margin-bottom:1rem; }
+.daily-row { display:flex; align-items:flex-start; gap:.8rem; padding:.8rem 0; }
+.daily-row + .daily-row { border-top:1px solid var(--border); }
+.daily-row h4,.daily-row p { margin:.1rem 0; }
+.daily-row h4 { font-size:1.1rem; }
+.daily-row > div { flex:1; min-width:0; }
+.health-columns { margin-bottom:1rem; align-items:start; }
+#health-share { width:100%; }
+
+/* 19. Secure demo sharing */
+#records-view { max-width:760px; margin:0 auto; }
+.share-card { margin:1rem 0; }
+.share-card .person-heading { border-bottom:1px solid var(--border); padding-bottom:1rem; }
+.share-card .two-columns ul { padding-left:1.25rem; font-size:1rem; }
+.share-card .secondary-action,#share { width:100%; }
+.check-row { display:flex; gap:.7rem; align-items:center; font-weight:600; min-height:48px; }
+.check-row input { flex-shrink:0; width:24px; height:24px; accent-color:var(--evergreen); }
+#share { margin-top:1rem; }
+#share-preview { margin-top:1rem; padding:1rem; background:var(--ivory); border-radius:8px; }
+#share-preview p { margin:.3rem 0; font-size:1rem; }
+.json-preview { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem; max-height:18rem; overflow:auto; }
+.share-result { display:flex; align-items:flex-start; gap:1rem; margin:.75rem 0; }
+.share-result > div:last-child { flex:1; min-width:0; }
+.share-result .primary-action,.share-result .secondary-action { width:100%; margin-bottom:.5rem; }
+#qr { flex-shrink:0; max-width:100%; margin:0; }
+#qr img,#qr canvas { max-width:100%; height:auto; }
+#share-link { resize:vertical; padding:.6rem; border:1px solid var(--sage); border-radius:8px; }
+#share-status { min-height:1.1rem; }
+#share-status:empty { display:none; }
+
+/* Keep normal document flow and large targets at narrow widths / browser zoom. */
+@media (max-width:700px) {
+    .two-columns,.equipment-layout { grid-template-columns:1fr; }
+    .provider-card { grid-template-columns:auto minmax(0,1fr); gap:.7rem; }
+    .provider-contact { grid-column:1/-1; }
+    .equipment-guide { padding-top:0; }
+    .share-result { flex-direction:column; align-items:center; }
+    .share-result > div:last-child { width:100%; }
+    .page-heading h2 { font-size:1.55rem; }
+    .page-heading .primary-action { width:100%; }
+    .surface { padding:.85rem; }
+    .welcome-card { padding:1.25rem; }
+    .dashboard-purpose { margin:-.25rem 0 0; }
+    .care-team-row { flex-wrap:wrap; }
+    .care-team-row .compact-action { margin-left:auto; }
+    .site-header .wordmark { font-size:1.15rem; }
+    .header-content { gap:.5rem; }
+    #sign-out { padding:.45rem .65rem; font-size:.9rem; }
+}
+
+.journey-questions ul {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.journey-questions h4 {
+    font-size: 1.15rem;
+}
+
+.appointment-provider {
+    font-size: 1rem;
+    margin: 0.4rem 0;
+}
+
+.visit-document summary {
+    cursor: pointer;
+    min-height: 48px;
+    padding: 0.6rem;
+    font-weight: 600;
 }

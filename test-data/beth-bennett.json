@@ -1,0 +1,482 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "https://example.org/als-care-manager/demo-patient",
+            "value": "ALS-DEMO-BETH"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "given": [
+              "Beth"
+            ],
+            "family": "Bennett"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1973-04-19"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+      "resource": {
+        "resourceType": "Organization",
+        "active": true,
+        "name": "Fictional ALS Demo Center",
+        "address": [
+          {
+            "city": "Chicago",
+            "state": "IL",
+            "country": "US"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Organization"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:577633e2-ee3a-4adc-a069-c6c355e107eb",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo Center \u2014 Neurology",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+          "display": "Fictional ALS Demo Center"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b89de4dd-e9d3-4a0e-be33-0c6fd0175696",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo Center \u2014 Rehabilitation",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+          "display": "Fictional ALS Demo Center"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:615793cd-95a3-435a-8fa9-480cac8810e4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Maya"
+            ],
+            "family": "Ellis",
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0110",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8e9d6cf3-dcf2-47ab-bc21-a984904fd27f",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:615793cd-95a3-435a-8fa9-480cac8810e4",
+          "display": "Dr. Maya Ellis"
+        },
+        "organization": {
+          "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:577633e2-ee3a-4adc-a069-c6c355e107eb",
+            "display": "Demo Center \u2014 Neurology"
+          }
+        ],
+        "code": [
+          {
+            "text": "Neurologist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0110",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:92474e63-635a-440b-916b-a0ccdc824b59",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Jordan"
+            ],
+            "family": "Flores"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0111",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f1a8815e-3fa5-4b5c-b181-ac1a85d240b5",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:92474e63-635a-440b-916b-a0ccdc824b59",
+          "display": "Jordan Flores"
+        },
+        "organization": {
+          "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:b89de4dd-e9d3-4a0e-be33-0c6fd0175696",
+            "display": "Demo Center \u2014 Rehabilitation"
+          }
+        ],
+        "code": [
+          {
+            "text": "Physical Therapist"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0111",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0aec874d-70db-41d4-87fa-320c0bb58a8b",
+      "resource": {
+        "resourceType": "Practitioner",
+        "active": true,
+        "name": [
+          {
+            "given": [
+              "Rosa"
+            ],
+            "family": "Kim"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0112",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b6b1ca7f-7e49-482a-ab70-0f9b6324d62e",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "active": true,
+        "practitioner": {
+          "reference": "urn:uuid:0aec874d-70db-41d4-87fa-320c0bb58a8b",
+          "display": "Rosa Kim"
+        },
+        "organization": {
+          "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+          "display": "Fictional ALS Demo Center"
+        },
+        "location": [
+          {
+            "reference": "urn:uuid:577633e2-ee3a-4adc-a069-c6c355e107eb",
+            "display": "Demo Center \u2014 Neurology"
+          }
+        ],
+        "code": [
+          {
+            "text": "Nurse Care Coordinator"
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "312-555-0112",
+            "use": "work"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "PractitionerRole"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:75cc387b-22b1-4648-939b-c4dbfa852599",
+      "resource": {
+        "resourceType": "Condition",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Amyotrophic lateral sclerosis (ALS)"
+        },
+        "subject": {
+          "reference": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+          "display": "Beth Bennett"
+        },
+        "recordedDate": "2026-12-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5e85e16d-90df-48eb-b38b-0d3f6ed8d624",
+      "resource": {
+        "resourceType": "CareTeam",
+        "status": "active",
+        "name": "ALS Multidisciplinary Care Team",
+        "subject": {
+          "reference": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+          "display": "Beth Bennett"
+        },
+        "managingOrganization": [
+          {
+            "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+            "display": "Fictional ALS Demo Center"
+          }
+        ],
+        "participant": [
+          {
+            "role": [
+              {
+                "text": "Neurologist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:615793cd-95a3-435a-8fa9-480cac8810e4",
+              "display": "Dr. Maya Ellis"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Physical Therapist"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:92474e63-635a-440b-916b-a0ccdc824b59",
+              "display": "Jordan Flores"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+              "display": "Fictional ALS Demo Center"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "Nurse Care Coordinator"
+              }
+            ],
+            "member": {
+              "reference": "urn:uuid:0aec874d-70db-41d4-87fa-320c0bb58a8b",
+              "display": "Rosa Kim"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:d0768b62-59a2-429c-9484-7ee295853de0",
+              "display": "Fictional ALS Demo Center"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "CareTeam"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d94c5187-1c8e-4e16-9304-a10dcbfb96d9",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "Physical therapy mobility assessment"
+        },
+        "subject": {
+          "reference": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+          "display": "Beth Bennett"
+        },
+        "authoredOn": "2026-12-15",
+        "requester": {
+          "reference": "urn:uuid:615793cd-95a3-435a-8fa9-480cac8810e4",
+          "display": "Dr. Maya Ellis"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:92474e63-635a-440b-916b-a0ccdc824b59",
+            "display": "Jordan Flores"
+          }
+        ],
+        "reasonReference": [
+          {
+            "reference": "urn:uuid:75cc387b-22b1-4648-939b-c4dbfa852599"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7883bb7c-6fdb-465c-b268-8d4b1eeffddf",
+      "resource": {
+        "resourceType": "Appointment",
+        "status": "fulfilled",
+        "description": "Initial neurology consultation",
+        "start": "2026-12-01T09:00:00-06:00",
+        "end": "2026-12-01T10:00:00-06:00",
+        "participant": [
+          {
+            "actor": {
+              "reference": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+              "display": "Beth Bennett"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:615793cd-95a3-435a-8fa9-480cac8810e4",
+              "display": "Dr. Maya Ellis"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:577633e2-ee3a-4adc-a069-c6c355e107eb",
+              "display": "Demo Center \u2014 Neurology"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Appointment"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0edc9635-9d07-4e8d-abb0-2c4f5bd278d5",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Functional mobility"
+        },
+        "subject": {
+          "reference": "urn:uuid:94466345-23a0-4d64-9de9-13021a38f2cb",
+          "display": "Beth Bennett"
+        },
+        "effectiveDateTime": "2026-12-01",
+        "valueString": "Walking independently indoors; reports fatigue with longer distances."
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}

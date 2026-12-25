@@ -3,7 +3,7 @@
   "type": "transaction",
   "entry": [
     {
-      "fullUrl": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+      "fullUrl": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
       "resource": {
         "resourceType": "Patient",
         "identifier": [
@@ -39,7 +39,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+      "fullUrl": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
       "resource": {
         "resourceType": "Organization",
         "active": true,
@@ -58,7 +58,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+      "fullUrl": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
       "resource": {
         "resourceType": "Practitioner",
         "active": true,
@@ -88,16 +88,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:e6ae8239-ba4e-4c9d-91c3-fab8943602e8",
+      "fullUrl": "urn:uuid:be9e04d0-c474-495a-8c5a-63a9c9e0d0bd",
       "resource": {
         "resourceType": "PractitionerRole",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
           "display": "Dr. Elena Brooks"
         },
         "organization": {
-          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
           "display": "Fictional ALS Demo Clinic"
         },
         "code": [
@@ -111,6 +111,12 @@
             "value": "312-555-0101",
             "use": "work"
           }
+        ],
+        "location": [
+          {
+            "reference": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+            "display": "Demo ALS Clinic \u2014 Neurology"
+          }
         ]
       },
       "request": {
@@ -119,7 +125,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+      "fullUrl": "urn:uuid:3995153f-71b1-4ac5-954c-04bec686677a",
       "resource": {
         "resourceType": "Practitioner",
         "active": true,
@@ -146,16 +152,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:59993f49-d370-4af7-842f-2a59c3db3e3c",
+      "fullUrl": "urn:uuid:edb398cf-29fc-4213-b2da-c8bca366f357",
       "resource": {
         "resourceType": "PractitionerRole",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+          "reference": "urn:uuid:3995153f-71b1-4ac5-954c-04bec686677a",
           "display": "Hannah Chen"
         },
         "organization": {
-          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
           "display": "Fictional ALS Demo Clinic"
         },
         "code": [
@@ -169,6 +175,12 @@
             "value": "312-555-0102",
             "use": "work"
           }
+        ],
+        "location": [
+          {
+            "reference": "urn:uuid:09450c32-0958-45a4-aa01-b493530cbecb",
+            "display": "Demo ALS Clinic \u2014 Rehabilitation"
+          }
         ]
       },
       "request": {
@@ -177,7 +189,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+      "fullUrl": "urn:uuid:edafd57d-48b3-4902-917b-310ab3598ed3",
       "resource": {
         "resourceType": "Practitioner",
         "active": true,
@@ -204,16 +216,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:a398d95d-0949-4440-8f3b-bf115503d00f",
+      "fullUrl": "urn:uuid:7f6c075a-02d7-46d3-9205-918870414588",
       "resource": {
         "resourceType": "PractitionerRole",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+          "reference": "urn:uuid:edafd57d-48b3-4902-917b-310ab3598ed3",
           "display": "Olivia Patel"
         },
         "organization": {
-          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
           "display": "Fictional ALS Demo Clinic"
         },
         "code": [
@@ -227,6 +239,12 @@
             "value": "312-555-0103",
             "use": "work"
           }
+        ],
+        "location": [
+          {
+            "reference": "urn:uuid:09450c32-0958-45a4-aa01-b493530cbecb",
+            "display": "Demo ALS Clinic \u2014 Rehabilitation"
+          }
         ]
       },
       "request": {
@@ -235,7 +253,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+      "fullUrl": "urn:uuid:760d3c0f-2af5-4dc4-b732-ac1d09fd6cd9",
       "resource": {
         "resourceType": "Practitioner",
         "active": true,
@@ -262,16 +280,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:f12e6410-b54c-41e8-b7c4-1d359cfc5a6f",
+      "fullUrl": "urn:uuid:c7d7dcc7-9824-43b0-b4a5-49b11ba72153",
       "resource": {
         "resourceType": "PractitionerRole",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+          "reference": "urn:uuid:760d3c0f-2af5-4dc4-b732-ac1d09fd6cd9",
           "display": "Sarah Morgan"
         },
         "organization": {
-          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
           "display": "Fictional ALS Demo Clinic"
         },
         "code": [
@@ -285,6 +303,12 @@
             "value": "312-555-0104",
             "use": "work"
           }
+        ],
+        "location": [
+          {
+            "reference": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+            "display": "Demo ALS Clinic \u2014 Neurology"
+          }
         ]
       },
       "request": {
@@ -293,7 +317,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+      "fullUrl": "urn:uuid:2826d0b5-9652-49fd-b88d-35684448cc33",
       "resource": {
         "resourceType": "Practitioner",
         "active": true,
@@ -323,16 +347,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:377874f4-a652-4f6c-b068-9b93f6de8ec7",
+      "fullUrl": "urn:uuid:520c0693-67b4-4666-85a7-97c42ce9706b",
       "resource": {
         "resourceType": "PractitionerRole",
         "active": true,
         "practitioner": {
-          "reference": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+          "reference": "urn:uuid:2826d0b5-9652-49fd-b88d-35684448cc33",
           "display": "Dr. Daniel Reed"
         },
         "organization": {
-          "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
           "display": "Fictional ALS Demo Clinic"
         },
         "code": [
@@ -346,6 +370,12 @@
             "value": "312-555-0105",
             "use": "work"
           }
+        ],
+        "location": [
+          {
+            "reference": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+            "display": "Demo ALS Clinic \u2014 Neurology"
+          }
         ]
       },
       "request": {
@@ -354,7 +384,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+      "fullUrl": "urn:uuid:856abb2a-fa75-46e3-9cd9-954fdfba467f",
       "resource": {
         "resourceType": "Condition",
         "clinicalStatus": {
@@ -377,12 +407,12 @@
           "text": "Amyotrophic lateral sclerosis (ALS)"
         },
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "recordedDate": "2026-12-15",
         "asserter": {
-          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
           "display": "Dr. Elena Brooks"
         }
       },
@@ -392,18 +422,18 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:a7fe958d-8063-4aff-9735-5b7aa4bdcd04",
+      "fullUrl": "urn:uuid:e39d86ab-cddf-44bb-b05e-b434254572fe",
       "resource": {
         "resourceType": "CareTeam",
         "status": "active",
         "name": "ALS Multidisciplinary Care Team",
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "managingOrganization": [
           {
-            "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+            "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
             "display": "Fictional ALS Demo Clinic"
           }
         ],
@@ -415,11 +445,11 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+              "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
               "display": "Dr. Elena Brooks"
             },
             "onBehalfOf": {
-              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
               "display": "Fictional ALS Demo Clinic"
             }
           },
@@ -430,11 +460,11 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+              "reference": "urn:uuid:3995153f-71b1-4ac5-954c-04bec686677a",
               "display": "Hannah Chen"
             },
             "onBehalfOf": {
-              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
               "display": "Fictional ALS Demo Clinic"
             }
           },
@@ -445,11 +475,11 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:740c144e-6af1-486f-9940-c6e10ad89372",
+              "reference": "urn:uuid:edafd57d-48b3-4902-917b-310ab3598ed3",
               "display": "Olivia Patel"
             },
             "onBehalfOf": {
-              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
               "display": "Fictional ALS Demo Clinic"
             }
           },
@@ -460,11 +490,11 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:ab0fb0bd-ba5d-4b47-8e6f-a7190ba4aec3",
+              "reference": "urn:uuid:760d3c0f-2af5-4dc4-b732-ac1d09fd6cd9",
               "display": "Sarah Morgan"
             },
             "onBehalfOf": {
-              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
               "display": "Fictional ALS Demo Clinic"
             }
           },
@@ -475,11 +505,11 @@
               }
             ],
             "member": {
-              "reference": "urn:uuid:c20190d1-1401-4109-90f8-bd04d29537fe",
+              "reference": "urn:uuid:2826d0b5-9652-49fd-b88d-35684448cc33",
               "display": "Dr. Daniel Reed"
             },
             "onBehalfOf": {
-              "reference": "urn:uuid:16a3d425-787e-4926-8cbe-faa5c549d03a",
+              "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
               "display": "Fictional ALS Demo Clinic"
             }
           }
@@ -491,7 +521,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:cca41b80-6b2a-47cc-a662-85c1fdbcfea4",
+      "fullUrl": "urn:uuid:1ba6e816-c830-4a4c-a65b-8884cbf91dad",
       "resource": {
         "resourceType": "ServiceRequest",
         "status": "active",
@@ -500,23 +530,23 @@
           "text": "Physical therapy and wheelchair mobility evaluation"
         },
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "authoredOn": "2026-12-15",
         "requester": {
-          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
           "display": "Dr. Elena Brooks"
         },
         "performer": [
           {
-            "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+            "reference": "urn:uuid:3995153f-71b1-4ac5-954c-04bec686677a",
             "display": "Hannah Chen"
           }
         ],
         "reasonReference": [
           {
-            "reference": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+            "reference": "urn:uuid:856abb2a-fa75-46e3-9cd9-954fdfba467f",
             "display": "ALS"
           }
         ]
@@ -527,7 +557,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:38c71a1d-6869-4c51-85a4-7a43b87c1a3b",
+      "fullUrl": "urn:uuid:02220577-2381-430a-8be8-df684b734845",
       "resource": {
         "resourceType": "Appointment",
         "status": "fulfilled",
@@ -537,15 +567,22 @@
         "participant": [
           {
             "actor": {
-              "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+              "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
               "display": "Arthur Allens"
             },
             "status": "accepted"
           },
           {
             "actor": {
-              "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+              "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
               "display": "Dr. Elena Brooks"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+              "display": "Demo ALS Clinic \u2014 Neurology"
             },
             "status": "accepted"
           }
@@ -557,7 +594,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:f3e7d69b-52ed-4a2a-a76f-ed81214ce12a",
+      "fullUrl": "urn:uuid:db99d552-1780-402c-b239-c18667c1d3c3",
       "resource": {
         "resourceType": "Appointment",
         "status": "booked",
@@ -567,25 +604,33 @@
         "participant": [
           {
             "actor": {
-              "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+              "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
               "display": "Arthur Allens"
             },
             "status": "accepted"
           },
           {
             "actor": {
-              "reference": "urn:uuid:beafb0ac-cc1b-4cb1-9a39-4720d5135bae",
+              "reference": "urn:uuid:3995153f-71b1-4ac5-954c-04bec686677a",
               "display": "Hannah Chen"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "reference": "urn:uuid:09450c32-0958-45a4-aa01-b493530cbecb",
+              "display": "Demo ALS Clinic \u2014 Rehabilitation"
             },
             "status": "accepted"
           }
         ],
         "basedOn": [
           {
-            "reference": "urn:uuid:cca41b80-6b2a-47cc-a662-85c1fdbcfea4",
+            "reference": "urn:uuid:1ba6e816-c830-4a4c-a65b-8884cbf91dad",
             "display": "Physical therapy and wheelchair mobility evaluation"
           }
-        ]
+        ],
+        "patientInstruction": "Bring a list of mobility concerns and information about equipment you currently use."
       },
       "request": {
         "method": "POST",
@@ -593,7 +638,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:368ef7f6-24b4-421a-8ad4-d807677de7dc",
+      "fullUrl": "urn:uuid:7d8750f0-ad73-4788-abf7-29e7e68a85ef",
       "resource": {
         "resourceType": "Device",
         "status": "active",
@@ -607,7 +652,7 @@
           "text": "Four-wheel walker (rollator)"
         },
         "patient": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         }
       },
@@ -617,16 +662,16 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:3237f58b-86de-42c6-b192-aec99d5d7642",
+      "fullUrl": "urn:uuid:5e67f244-3cbd-41d1-bce4-af8e357a39aa",
       "resource": {
         "resourceType": "DeviceUseStatement",
         "status": "active",
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "device": {
-          "reference": "urn:uuid:368ef7f6-24b4-421a-8ad4-d807677de7dc",
+          "reference": "urn:uuid:7d8750f0-ad73-4788-abf7-29e7e68a85ef",
           "display": "Four-wheel walker (rollator)"
         },
         "timingPeriod": {
@@ -634,7 +679,7 @@
         },
         "recordedOn": "2026-12-15",
         "source": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         }
       },
@@ -644,7 +689,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:a3c9a4ba-cf33-4012-80f9-bd84231a0c66",
+      "fullUrl": "urn:uuid:d937dd8a-c9ce-4498-b6ef-7b773df54486",
       "resource": {
         "resourceType": "DeviceRequest",
         "status": "draft",
@@ -653,17 +698,17 @@
           "text": "Custom power wheelchair"
         },
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "authoredOn": "2026-12-15",
         "requester": {
-          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
           "display": "Dr. Elena Brooks"
         },
         "reasonReference": [
           {
-            "reference": "urn:uuid:e57386e5-7d99-428a-a6ec-f12d7ca9acd4",
+            "reference": "urn:uuid:856abb2a-fa75-46e3-9cd9-954fdfba467f",
             "display": "ALS"
           }
         ],
@@ -679,7 +724,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:0a7d453a-472a-493d-9df0-c69dcefa8e9e",
+      "fullUrl": "urn:uuid:47e8c1a4-b750-4b8d-b213-e2641ab5ba35",
       "resource": {
         "resourceType": "AllergyIntolerance",
         "clinicalStatus": {
@@ -707,7 +752,7 @@
           "text": "Latex"
         },
         "patient": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "recordedDate": "2026-12-15"
@@ -718,7 +763,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:f0f1cbbf-44fb-47e7-ad14-a259580ce29e",
+      "fullUrl": "urn:uuid:336d1858-6141-4d62-b8fd-15626a333341",
       "resource": {
         "resourceType": "MedicationRequest",
         "status": "active",
@@ -727,12 +772,12 @@
           "text": "Riluzole"
         },
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "authoredOn": "2026-12-15",
         "requester": {
-          "reference": "urn:uuid:9ae73c0c-771a-4910-8024-ded592933af4",
+          "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
           "display": "Dr. Elena Brooks"
         }
       },
@@ -742,7 +787,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:b1231e63-182c-4697-b14f-4b1d267f8c8d",
+      "fullUrl": "urn:uuid:4c47bedd-4227-43b3-8c4e-409602067863",
       "resource": {
         "resourceType": "Immunization",
         "status": "completed",
@@ -750,7 +795,7 @@
           "text": "Seasonal influenza vaccine"
         },
         "patient": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "occurrenceDateTime": "2026-10-15"
@@ -761,7 +806,7 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:91a60c8c-a0cb-4b1f-8d8c-2e357bf6362c",
+      "fullUrl": "urn:uuid:8bb11d29-0a6f-46d5-b1c1-c41c9b473b01",
       "resource": {
         "resourceType": "Observation",
         "status": "final",
@@ -786,7 +831,7 @@
           "text": "Body weight"
         },
         "subject": {
-          "reference": "urn:uuid:669616b9-4139-4e85-b626-e802cb08a164",
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
           "display": "Arthur Allens"
         },
         "effectiveDateTime": "2026-12-15T09:00:00-06:00",
@@ -796,6 +841,163 @@
           "system": "http://unitsofmeasure.org",
           "code": "kg"
         }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo ALS Clinic \u2014 Neurology",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
+          "display": "Fictional ALS Demo Clinic"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:09450c32-0958-45a4-aa01-b493530cbecb",
+      "resource": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Demo ALS Clinic \u2014 Rehabilitation",
+        "address": {
+          "city": "Chicago",
+          "state": "IL",
+          "country": "US"
+        },
+        "managingOrganization": {
+          "reference": "urn:uuid:12ff6eb9-a33a-4546-8a7a-837a549ebb04",
+          "display": "Fictional ALS Demo Clinic"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Location"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b9b34e52-4a79-4121-8eb3-3aef0835f204",
+      "resource": {
+        "resourceType": "Encounter",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
+          "display": "Arthur Allens"
+        },
+        "appointment": [
+          {
+            "reference": "urn:uuid:02220577-2381-430a-8be8-df684b734845"
+          }
+        ],
+        "period": {
+          "start": "2026-12-15T09:00:00-06:00",
+          "end": "2026-12-15T10:00:00-06:00"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "urn:uuid:af9d99d2-c44c-478a-99a7-13d07d8424a4",
+              "display": "Demo ALS Clinic \u2014 Neurology"
+            }
+          }
+        ],
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
+              "display": "Dr. Elena Brooks"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:02589284-c5cf-4b18-84a0-656b0dc5b054",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "status": "current",
+        "docStatus": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11492-6",
+              "display": "Provider-unspecified outpatient Note"
+            }
+          ],
+          "text": "Visit summary"
+        },
+        "subject": {
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
+          "display": "Arthur Allens"
+        },
+        "date": "2026-12-15T10:00:00-06:00",
+        "author": [
+          {
+            "reference": "urn:uuid:dc6d7d17-4856-4653-bc3d-a508ed511c27",
+            "display": "Dr. Elena Brooks"
+          }
+        ],
+        "description": "Synthetic visit summary",
+        "context": {
+          "encounter": [
+            {
+              "reference": "urn:uuid:b9b34e52-4a79-4121-8eb3-3aef0835f204"
+            }
+          ]
+        },
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain",
+              "title": "Visit summary",
+              "data": "U3ludGhldGljIGRlbW9uc3RyYXRpb24gb25seS4gQXJ0aHVyIGRpc2N1c3NlZCBjaGFuZ2VzIGluIHdhbGtpbmcgZW5kdXJhbmNlIGFuZCBtb2JpbGl0eSBvcHRpb25zIHdpdGggaGlzIG5ldXJvbG9naXN0LiBBIHBoeXNpY2FsIHRoZXJhcHkgYW5kIHdoZWVsY2hhaXIgbW9iaWxpdHkgZXZhbHVhdGlvbiB3YXMgcmVxdWVzdGVkLiBUaGUgcG93ZXIgd2hlZWxjaGFpciByZW1haW5zIGEgcHJvcG9zYWw7IG5vIGVxdWlwbWVudCBvcmRlciBvciBpbnN1cmFuY2UgYXBwcm92YWwgaXMgZG9jdW1lbnRlZC4="
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "DocumentReference"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7a17e775-1888-45a6-8564-8b93944c7db0",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "text": "Communication preferences"
+        },
+        "subject": {
+          "reference": "urn:uuid:7e615a2c-7c88-4da6-8d9b-6b4d8552c889",
+          "display": "Arthur Allens"
+        },
+        "effectiveDateTime": "2026-12-15",
+        "valueString": "Prefers spoken conversation; no communication device recorded."
       },
       "request": {
         "method": "POST",
