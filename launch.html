@@ -1,15 +1,18 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in | SMART Patient App</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 </head>
+
 <body>
   <main>
     <h1>Starting patient sign-in…</h1>
-    <p>You are leaving this page for the SMART sandbox. Sign in there as the patient, then the sandbox sends you back here.</p>
+    <p>You are leaving this page for the SMART sandbox. Sign in there as the patient, then the sandbox sends you back
+      here.</p>
     <p id="error"></p>
   </main>
   <script>
@@ -27,8 +30,8 @@
 
     var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/WzMsIjUyMTQ2NTIsIDUyMTQ1ODAsIDUyMTQ1OTUiLCIiLCJBVVRPIiwwLDAsMCwiIiwiIiwiIiwiIiwiIiwiIiwiIiwwLDEsIiJd/fhir"
     //https://launch.smarthealthit.org/v/r4/sim/"
-      // + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
-      // + "/fhir";
+    // + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
+    // + "/fhir";
 
     // authorize() redirects the browser. Code after it does not run
     // unless the sandbox cannot be reached.
@@ -47,4 +50,5 @@
     });
   </script>
 </body>
+
 </html>

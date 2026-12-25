@@ -1,35 +1,35 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My ALS Mobility</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
- <!-- icons from FortAwesome -->
-  <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+  <!-- icons from FortAwesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
   <!-- css styling link -->
   <link rel="stylesheet" href="./style.css?v=4">
   <link rel="icon" href="./wheelchair-move-solid-full.svg" type="image/svg+xml">
 </head>
+
 <body>
   <header class="site-header" hidden>
     <div class="header-content">
 
-        <h1 class="wordmark"><button id="home-button" type="button" class="wordmark">
-            <span class="brand-icon" aria-hidden="true"></span>
-            <span>My <strong>ALS</strong> Mobility</span></button>
-        </h1>
+      <h1 class="wordmark"><button id="home-button" type="button" class="wordmark">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <span>My <strong>ALS</strong> Mobility</span></button>
+      </h1>
 
-        <!-- SIGN-OUT LINK -->
-        <a href="./" id="sign-out" hidden>
-            <i class="fa-solid fa-right-from-bracket"
-              aria-hidden="true"></i>
-            Sign out
-        </a>
+      <!-- SIGN-OUT LINK -->
+      <a href="./" id="sign-out" hidden>
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        Sign out
+      </a>
     </div>
-</header>
+  </header>
 
   <main>
     <section class="app-view" id="signed-out">
@@ -38,327 +38,391 @@
         <h1 class="welcome-wordmark">My <strong>ALS</strong> Mobility</h1>
         <div class="brand-underline" aria-hidden="true"></div>
         <p>Find your care team, prepare for appointments, and explore mobility options as your needs change.</p>
-        <a class="primary-action" href="./launch.html"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign in</a>
+        <a class="primary-action" href="./launch.html"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+          Sign in</a>
         <p class="muted">Connect to your health record to get started.</p>
       </div>
       <p class="demo-label">Academic prototype · Synthetic patient records only</p>
     </section>
 
-<!-- APP SECTIONS -->
+    <!-- APP SECTIONS -->
 
     <!-- dashboard -->
-    <section class = "app-view" id = "dash-view" hidden>
+    <section class="app-view" id="dash-view" hidden>
       <h2 id="welcome"></h2>
-      <p class="dashboard-purpose">Find your care team, prepare for appointments, and explore mobility options as your needs change.</p>
+      <p class="dashboard-purpose">Find your care team, prepare for appointments, and explore mobility options as your
+        needs change.</p>
 
-        <!-- button to go to journey page -->
-       <section id = "explore-page">
-          <button id="journey-button" type = "button">
-            <span class="card-icon" aria-hidden="true">
-              <i class = "fa-solid fa-wheelchair-move"></i>
+      <!-- button to go to journey page -->
+      <section id="explore-page">
+        <button id="journey-button" type="button">
+          <span class="card-icon" aria-hidden="true">
+            <i class="fa-solid fa-wheelchair-move"></i>
+          </span>
+
+          <span class="card-content">
+            <span class="card-title">
+              Explore the Power Wheelchair Journey
             </span>
-
-            <span class = "card-content">
-              <span class="card-title">
-                Explore the Power Wheelchair Journey
-              </span>
-              <span class = "card-description">
-                Learn about the process and find out who can help.
-              </span>
+            <span class="card-description">
+              Learn about the process and find out who can help.
             </span>
+          </span>
 
-            <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
-       </section>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
+      </section>
 
-       <!-- section that shows the next appointment -->
+      <!-- section that shows the next appointment -->
       <section id="next-appointment">
         <h2>
-            <i class="fa-solid fa-calendar-days"
-              aria-hidden="true"></i>
-            Next appointment
+          <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+          Next appointment
         </h2>
 
         <p id="next-appt-info"></p>
         <p id="next-appt-date"></p>
         <span id="next-appt-status" hidden></span>
-    </section>
+      </section>
 
-       <!-- button to go to care team -->
-      <section id = "care-team">
-        <button id = "care-button" type="button">
-          <span class = "card-icon" aria-hidden="true">
+      <!-- button to go to care team -->
+      <section id="care-team">
+        <button id="care-button" type="button">
+          <span class="card-icon" aria-hidden="true">
             <i class="fa-solid fa-user-group"></i>
           </span>
-          
+
           <span class="card-title">My Care Team</span>
-          <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
       </section>
 
-       <!-- button to go to referrals/appts -->
-      <section id = "appts">
+      <!-- button to go to referrals/appts -->
+      <section id="appts">
         <button id="appts-button" type="button">
-          <span class = "card-icon" aria-hidden="true">
+          <span class="card-icon" aria-hidden="true">
             <i class="fa-solid fa-calendar-days"></i>
           </span>
-          
+
           <span class="card-title">Referrals & Appointments</span>
-          <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
       </section>
 
-       <!-- button to go to assistive equp -->
-      <section id = "equipment">
+      <!-- button to go to assistive equp -->
+      <section id="equipment">
         <button id="equip-button" type="button">
-          <span class = "card-icon" aria-hidden="true">
+          <span class="card-icon" aria-hidden="true">
             <i class="fa-solid fa-wheelchair"></i>
           </span>
-          
+
           <span class="card-title">My Assistive Equipment</span>
-          <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
-        </section>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
+      </section>
 
       <!-- button to go to summary -->
-      <section id = "health-summary">
+      <section id="health-summary">
         <button id="summary-button" type="button">
-          <span class = "card-icon" aria-hidden="true">
+          <span class="card-icon" aria-hidden="true">
             <i class="fa-solid fa-file-medical"></i>
           </span>
-          
+
           <span class="card-title">My Health Summary</span>
-          <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
       </section>
-     
-       <!-- button to go to share records -->
-      <section id = "share-records">
+
+      <!-- button to go to share records -->
+      <section id="share-records">
         <button id="records-button" type="button">
-          <span class = "card-icon" aria-hidden="true">
+          <span class="card-icon" aria-hidden="true">
             <i class="fa-solid fa-qrcode"></i>
           </span>
 
-           <span class = "card-content">
-              <span class="card-title">
-                Share My Records
-              </span>
-              <span class = "card-description">
-               Use a link or QR code to share your health summary.
-              </span>
+          <span class="card-content">
+            <span class="card-title">
+              Share My Records
             </span>
-          <i class = "fa-solid fa-chevron-right card-arrow"
-              aria-hidden="true"></i>
-          </button>
+            <span class="card-description">
+              Use a link or QR code to share your health summary.
+            </span>
+          </span>
+          <i class="fa-solid fa-chevron-right card-arrow" aria-hidden="true"></i>
+        </button>
       </section>
     </section>
 
 
     <!-- Care team directory -->
     <section class="app-view" id="team" hidden>
-      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Care Team</h2></div>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left"
+            aria-hidden="true"></i> Back</button>
+        <h2>My Care Team</h2>
+      </div>
       <ul id="care-team-list" class="directory-list"></ul>
     </section>
 
     <!-- Share records: preview and consent before generating a public demo link -->
     <section class="app-view" id="records-view" hidden>
-      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>Share My Records</h2></div>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left"
+            aria-hidden="true"></i> Back</button>
+        <h2>Share My Records</h2>
+      </div>
       <p>Share your health and daily care information with another healthcare provider using a link or QR code.</p>
       <div class="surface share-card">
-        <div class="person-heading"><span class="card-icon"><i class="fa-solid fa-file-medical" aria-hidden="true"></i></span><div><h3 id="share-name"></h3><p class="muted">International Patient Summary</p></div></div>
+        <div class="person-heading"><span class="card-icon"><i class="fa-solid fa-file-medical"
+              aria-hidden="true"></i></span>
+          <div>
+            <h3 id="share-name"></h3>
+            <p class="muted">International Patient Summary</p>
+          </div>
+        </div>
         <h3>Information included when available</h3>
-        <div class="two-columns"><div><h4>Medical information</h4><ul><li>Health conditions</li><li>Medications</li><li>Allergies</li><li>Clinical results</li><li>Immunizations</li></ul></div><div><h4>Care and support</h4><ul><li>Assistive equipment</li><li>Functional status</li><li>Care plan and contacts</li><li>Advance directives</li></ul></div></div>
-        <button class="secondary-action" id="preview-button" type="button" aria-expanded="false" aria-controls="share-preview"><i class="fa-solid fa-eye" aria-hidden="true"></i> Preview information to be shared</button>
+        <div class="two-columns">
+          <div>
+            <h4>Medical information</h4>
+            <ul>
+              <li>Health conditions</li>
+              <li>Medications</li>
+              <li>Allergies</li>
+              <li>Clinical results</li>
+              <li>Immunizations</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Care and support</h4>
+            <ul>
+              <li>Assistive equipment</li>
+              <li>Functional status</li>
+              <li>Care plan and contacts</li>
+              <li>Advance directives</li>
+            </ul>
+          </div>
+        </div>
+        <button class="secondary-action" id="preview-button" type="button" aria-expanded="false"
+          aria-controls="share-preview"><i class="fa-solid fa-eye" aria-hidden="true"></i> Preview information to be
+          shared</button>
         <div id="share-preview" hidden></div>
       </div>
-      <div class="privacy-notice"><h3><i class="fa-solid fa-lock" aria-hidden="true"></i> Before you share</h3><p>Anyone who obtains your sharing link may be able to view your health information. Only share it with people you trust. This demo uploads an encrypted summary to a public demo service; it is not for real patient data.</p><label class="check-row"><input id="share-confirm" type="checkbox"> I confirm this is synthetic patient information and want to create a demo sharing link.</label></div>
-      <button id="share" class="primary-action" type="button" disabled><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Create sharing link and QR code</button>
+      <div class="privacy-notice">
+        <h3><i class="fa-solid fa-lock" aria-hidden="true"></i> Before you share</h3>
+        <p>Anyone who obtains your sharing link may be able to view your health information. Only share it with people
+          you trust. This demo uploads an encrypted summary to a public demo service; it is not for real patient data.
+        </p><label class="check-row"><input id="share-confirm" type="checkbox"> I confirm this is synthetic patient
+          information and want to create a demo sharing link.</label>
+      </div>
+      <button id="share" class="primary-action" type="button" disabled><i class="fa-solid fa-qrcode"
+          aria-hidden="true"></i> Create sharing link and QR code</button>
       <p id="share-status" role="status"></p>
       <div class="surface" id="share-output" hidden>
         <h3>Your summary is ready to share</h3>
-        <div class="share-result"><div id="qr" aria-label="QR code for the SMART Health Link"></div><div><p>Have your provider scan the code, or copy the link.</p><button class="primary-action" id="copy-link" type="button">Copy link</button><a id="open-link" class="secondary-action" target="_blank" rel="noopener noreferrer">Open shared summary</a></div></div>
+        <div class="share-result">
+          <div id="qr" aria-label="QR code for the SMART Health Link"></div>
+          <div>
+            <p>Have your provider scan the code, or copy the link.</p><button class="primary-action" id="copy-link"
+              type="button">Copy link</button><a id="open-link" class="secondary-action" target="_blank"
+              rel="noopener noreferrer">Open shared summary</a>
+          </div>
+        </div>
         <label for="share-link">Sharing link</label><textarea id="share-link" readonly rows="3"></textarea>
       </div>
     </section>
 
     <!-- Chronological appointments and linked referrals -->
     <section class="app-view" id="appts-view" hidden>
-      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>Referrals &amp; Appointments</h2></div>
-      <h3>Upcoming appointments</h3><ul class="record-list" id="upcoming-appt-list"></ul>
-      <h3>Other referrals</h3><p class="muted">A referral is a request for care, not a scheduled appointment.</p><ul class="record-list" id="referral-list"></ul>
-      <h3>Past appointments</h3><ul class="record-list" id="past-appt-list"></ul>
-      <div id="other-appts" hidden><h3>Other appointments</h3><ul class="record-list" id="other-appt-list"></ul></div>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left"
+            aria-hidden="true"></i> Back</button>
+        <h2>Referrals &amp; Appointments</h2>
+      </div>
+      <h3>Upcoming appointments</h3>
+      <ul class="record-list" id="upcoming-appt-list"></ul>
+      <h3>Other referrals</h3>
+      <p class="muted">A referral is a request for care, not a scheduled appointment.</p>
+      <ul class="record-list" id="referral-list"></ul>
+      <h3>Past appointments</h3>
+      <ul class="record-list" id="past-appt-list"></ul>
+      <div id="other-appts" hidden>
+        <h3>Other appointments</h3>
+        <ul class="record-list" id="other-appt-list"></ul>
+      </div>
     </section>
 
     <!-- Equipment inventory -->
     <section class="app-view" id="equips-view" hidden>
-      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Assistive Equipment</h2><button id="add-equip" class="primary-action" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add equipment</button></div>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left"
+            aria-hidden="true"></i> Back</button>
+        <h2>My Assistive Equipment</h2><button id="add-equip" class="primary-action" type="button"><i
+            class="fa-solid fa-plus" aria-hidden="true"></i> Add equipment</button>
+      </div>
       <form id="equipment-form" class="surface" hidden>
-        <h3>Add equipment</h3><p>Record equipment you use that is missing from your health record. Entries are kept in this session only, not saved to the EHR or shared.</p>
+        <h3>Add equipment</h3>
+        <p>Record equipment you use that is missing from your health record. Entries are kept in this session only, not
+          saved to the EHR or shared.</p>
         <label for="equipment-type">Equipment type</label>
-        <select id="equipment-type" required><option value="">Choose equipment</option><option>Cane</option><option>Walker or rollator</option><option>Manual wheelchair</option><option>Power wheelchair</option><option>Other equipment</option></select>
-        <div id="equipment-other-wrap" hidden><label for="equipment-other">Equipment name</label><input id="equipment-other" maxlength="100"></div>
+        <select id="equipment-type" required>
+          <option value="">Choose equipment</option>
+          <option>Cane</option>
+          <option>Walker or rollator</option>
+          <option>Manual wheelchair</option>
+          <option>Power wheelchair</option>
+          <option>Other equipment</option>
+        </select>
+        <div id="equipment-other-wrap" hidden><label for="equipment-other">Equipment name</label><input
+            id="equipment-other" maxlength="100"></div>
         <label for="equipment-date">Date you started using it (optional)</label><input type="date" id="equipment-date">
-        <div class="action-row"><button type="button" class="secondary-action" id="cancel-equip">Cancel</button><button class="primary-action" type="submit">Add equipment</button></div>
+        <div class="action-row"><button type="button" class="secondary-action" id="cancel-equip">Cancel</button><button
+            class="primary-action" type="submit">Add equipment</button></div>
       </form>
-      <div class="equipment-layout"><div>
-        <h3>Equipment in use</h3><ul id="current-equip" class="record-list"></ul>
-        <div id="self-report-section" hidden><h3>Added by you</h3><p class="muted">Temporary entries · not saved to the EHR or included in shared records.</p><ul id="self-equip" class="record-list"></ul></div>
-        <h3>Equipment requests</h3><ul id="equip-request" class="record-list"></ul>
-        <div id="previous-equipment" hidden><h3>Other equipment records</h3><ul id="previous-equip" class="record-list"></ul></div>
-      </div><aside class="equipment-guide">
-        <div class="sage-panel"><i class="fa-solid fa-users" aria-hidden="true"></i><h3>Need help with your equipment?</h3><p>Discuss adjustments, repairs or changes to your mobility needs with your care team.</p><button class="secondary-action" id="equip-care" type="button">My Care Team <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
-        <div class="dark-panel"><i class="fa-solid fa-wheelchair-move" aria-hidden="true"></i>
-          <h3 id="equipment-journey-title">
-    Considering a power wheelchair?
-</h3>
-
-<p id="equipment-journey-description">
-    Learn about evaluations, equipment choices,
-    coverage and delivery.
-</p>
-          <button class="secondary-action" id="explore-equip" type="button">Explore the journey 
-            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          </button>
+      <div class="equipment-layout">
+        <div>
+          <h3>Equipment in use</h3>
+          <ul id="current-equip" class="record-list"></ul>
+          <div id="self-report-section" hidden>
+            <h3>Added by you</h3>
+            <p class="muted">Temporary entries · not saved to the EHR or included in shared records.</p>
+            <ul id="self-equip" class="record-list"></ul>
+          </div>
+          <h3>Equipment requests</h3>
+          <ul id="equip-request" class="record-list"></ul>
+          <div id="previous-equipment" hidden>
+            <h3>Other equipment records</h3>
+            <ul id="previous-equip" class="record-list"></ul>
+          </div>
         </div>
-      </aside></div>
+        <aside class="equipment-guide">
+          <div class="sage-panel"><i class="fa-solid fa-users" aria-hidden="true"></i>
+            <h3>Need help with your equipment?</h3>
+            <p>Discuss adjustments, repairs or changes to your mobility needs with your care team.</p><button
+              class="secondary-action" id="equip-care" type="button">My Care Team <i class="fa-solid fa-chevron-right"
+                aria-hidden="true"></i></button>
+          </div>
+          <div class="dark-panel"><i class="fa-solid fa-wheelchair-move" aria-hidden="true"></i>
+            <h3 id="equipment-journey-title">
+              Considering a power wheelchair?
+            </h3>
+
+            <p id="equipment-journey-description">
+              Learn about evaluations, equipment choices,
+              coverage and delivery.
+            </p>
+            <button class="secondary-action" id="explore-equip" type="button">Explore the journey
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <!-- Explore equipment section -->
-     <section class="app-view" id="explore-view" hidden>
+    <section class="app-view" id="explore-view" hidden>
 
       <div class="journey-heading">
-       <button class="back-button" type="button" id="back-equip">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            Back
-       </button>
-      <h2>Your power wheelchair journey</h2>
-     </div>
+        <button class="back-button" type="button" id="back-equip">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Back
+        </button>
+        <h2>Your power wheelchair journey</h2>
+      </div>
 
-    <p class="journey-intro">
+      <p class="journey-intro">
         Explore any topic at your own pace.
         Some may happen at the same time.
-    </p>
+      </p>
 
-    <!-- Mobile topic selector -->
-    <div class="journey-mobile-nav">
+      <!-- Mobile topic selector -->
+      <div class="journey-mobile-nav">
         <label for="journey-select">Explore a topic</label>
 
         <select id="journey-select">
-            <option value="mobility-topic">Talking about mobility</option>
-            <option value="eval-topic">Finding your wheelchair</option>
-            <option value="custom-topic">Making it your own</option>
-            <option value="home-topic">Getting your home ready</option>
-            <option value="order-topic">Ordering and coverage</option>
-            <option value="delivery-topic">Delivery and training</option>
+          <option value="mobility-topic">Talking about mobility</option>
+          <option value="eval-topic">Finding your wheelchair</option>
+          <option value="custom-topic">Making it your own</option>
+          <option value="home-topic">Getting your home ready</option>
+          <option value="order-topic">Ordering and coverage</option>
+          <option value="delivery-topic">Delivery and training</option>
         </select>
-    </div>
+      </div>
 
-    <div class="journey-layout">
+      <div class="journey-layout">
 
         <!-- LEFT COLUMN: TOPIC NAVIGATION -->
         <nav class="journey-nav" aria-label="Wheelchair journey topics">
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="mobility-topic"
-                    aria-controls="mobility-topic"
-                    aria-pressed="true">
+          <button class="journey-tab" type="button" data-topic="mobility-topic" aria-controls="mobility-topic"
+            aria-pressed="true">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-comments"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-comments"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Talking about mobility
-                    <span class="journey-indicator"
-                          id="mobility-indicator" hidden></span>
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Talking about mobility
+              <span class="journey-indicator" id="mobility-indicator" hidden></span>
+            </span>
+          </button>
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="eval-topic"
-                    aria-controls="eval-topic"
-                    aria-pressed="false">
+          <button class="journey-tab" type="button" data-topic="eval-topic" aria-controls="eval-topic"
+            aria-pressed="false">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Finding your wheelchair
-                    <span class="journey-indicator"
-                          id="eval-indicator" hidden></span>
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Finding your wheelchair
+              <span class="journey-indicator" id="eval-indicator" hidden></span>
+            </span>
+          </button>
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="custom-topic"
-                    aria-controls="custom-topic"
-                    aria-pressed="false">
+          <button class="journey-tab" type="button" data-topic="custom-topic" aria-controls="custom-topic"
+            aria-pressed="false">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-gear"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-gear"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Making it your own
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Making it your own
+            </span>
+          </button>
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="home-topic"
-                    aria-controls="home-topic"
-                    aria-pressed="false">
+          <button class="journey-tab" type="button" data-topic="home-topic" aria-controls="home-topic"
+            aria-pressed="false">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-house"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-house"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Getting your home ready
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Getting your home ready
+            </span>
+          </button>
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="order-topic"
-                    aria-controls="order-topic"
-                    aria-pressed="false">
+          <button class="journey-tab" type="button" data-topic="order-topic" aria-controls="order-topic"
+            aria-pressed="false">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-file-lines"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-file-lines"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Ordering and coverage
-                    <span class="journey-indicator"
-                          id="order-indicator" hidden></span>
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Ordering and coverage
+              <span class="journey-indicator" id="order-indicator" hidden></span>
+            </span>
+          </button>
 
-            <button class="journey-tab"
-                    type="button"
-                    data-topic="delivery-topic"
-                    aria-controls="delivery-topic"
-                    aria-pressed="false">
+          <button class="journey-tab" type="button" data-topic="delivery-topic" aria-controls="delivery-topic"
+            aria-pressed="false">
 
-                <span class="journey-icon" aria-hidden="true">
-                    <i class="fa-solid fa-truck"></i>
-                </span>
+            <span class="journey-icon" aria-hidden="true">
+              <i class="fa-solid fa-truck"></i>
+            </span>
 
-                <span class="journey-tab-text">
-                    Delivery and training
-                </span>
-            </button>
+            <span class="journey-tab-text">
+              Delivery and training
+            </span>
+          </button>
 
         </nav>
 
@@ -366,303 +430,335 @@
         <!-- RIGHT COLUMN: EDUCATION AND PERSONALIZED RECORDS -->
         <div class="journey-content">
 
-            <!-- TOPIC 1 -->
-            <section class="journey-panel" id="mobility-topic">
+          <!-- TOPIC 1 -->
+          <section class="journey-panel" id="mobility-topic">
 
-                <h3>Talking about your mobility</h3>
+            <h3>Talking about your mobility</h3>
 
-                <p class="journey-education">
-                    If walking or daily tasks are becoming harder,
-                    talk with your care team early. They can help
-                    you explore your mobility options and decide
-                    whether a power wheelchair is right for you.
-                </p>
-                <div class="sage-panel journey-next" id="mobility-next"></div>
+            <p class="journey-education">
+              If walking or daily tasks are becoming harder,
+              talk with your care team early. They can help
+              you explore your mobility options and decide
+              whether a power wheelchair is right for you.
+            </p>
+            <div class="sage-panel journey-next" id="mobility-next"></div>
 
-                 <div class="journey-people">
-                    <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="mobility-care-team"></ul>
-                </div>
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="mobility-care-team"></ul>
+            </div>
 
-                <div class="journey-records journey-referrals">
-                    <h4>
-                        <i class="fa-solid fa-calendar-days"
-                           aria-hidden="true"></i>
-                        Appointments with these team members
-                    </h4>
+            <div class="journey-records journey-referrals">
+              <h4>
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                Appointments with these team members
+              </h4>
 
-                    <ul id="mobility-appt-list"></ul>
-                </div>
+              <ul id="mobility-appt-list"></ul>
+            </div>
 
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
 
-                    <ul>
-                        <li>When should I start exploring a wheelchair?</li>
-                        <li>Can I borrow equipment while I wait?</li>
-                        <li>Who should I contact if my mobility changes?</li>
-                    </ul>
-                </div>
+              <ul>
+                <li>When should I start exploring a wheelchair?</li>
+                <li>Can I borrow equipment while I wait?</li>
+                <li>Who should I contact if my mobility changes?</li>
+              </ul>
+            </div>
 
-            </section>
+          </section>
 
 
-            <!-- TOPIC 2 -->
-            <section class="journey-panel" id="eval-topic" hidden>
+          <!-- TOPIC 2 -->
+          <section class="journey-panel" id="eval-topic" hidden>
 
-                <h3>Finding the right wheelchair for you</h3>
+            <h3>Finding the right wheelchair for you</h3>
 
-                <p class="journey-education">
-                    Your therapists and equipment specialist
-                    can help you find a chair that fits your needs
-                    and supports your comfort and independence.
-                </p>
-                <div class="sage-panel journey-next" id="eval-next"></div>
+            <p class="journey-education">
+              Your therapists and equipment specialist
+              can help you find a chair that fits your needs
+              and supports your comfort and independence.
+            </p>
+            <div class="sage-panel journey-next" id="eval-next"></div>
 
-                 <div class="journey-people">
-                    <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="eval-care-team"></ul>
-                </div>
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="eval-care-team"></ul>
+            </div>
 
-                <div class="journey-records">
-                    <h4>
-                        <i class="fa-solid fa-calendar-days"
-                           aria-hidden="true"></i>
-                        Appointments with these team members
-                    </h4>
+            <div class="journey-records">
+              <h4>
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                Appointments with these team members
+              </h4>
 
-                    <ul id="eval-appt-list"></ul>
-                </div>
+              <ul id="eval-appt-list"></ul>
+            </div>
 
-                <div class="journey-records">
-                    <h4>
-                        <i class="fa-solid fa-file-lines"
-                           aria-hidden="true"></i>
-                        Referrals on record
-                    </h4>
+            <div class="journey-records">
+              <h4>
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                Referrals on record
+              </h4>
 
-                    <ul id="eval-referral-list"></ul>
-                </div>
+              <ul id="eval-referral-list"></ul>
+            </div>
 
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
 
-                    <ul>
-                        <li>What should I bring to my evaluation?</li>
-                        <li>Can my wheelchair adapt as my needs change?</li>
-                        <li>What happens after my evaluation?</li>
-                    </ul>
-                </div>
+              <ul>
+                <li>What should I bring to my evaluation?</li>
+                <li>Can my wheelchair adapt as my needs change?</li>
+                <li>What happens after my evaluation?</li>
+              </ul>
+            </div>
 
-            </section>
+          </section>
 
 
-            <!-- TOPIC 3 -->
-            <section class="journey-panel" id="custom-topic" hidden>
+          <!-- TOPIC 3 -->
+          <section class="journey-panel" id="custom-topic" hidden>
 
-                <h3>Making your wheelchair your own</h3>
+            <h3>Making your wheelchair your own</h3>
 
-                <p class="journey-education">
-                    Your wheelchair should fit your life.
-                    Your team can help you explore seating,
-                    controls and other features that support
-                    your comfort and daily activities.
-                </p>
-                <div class="sage-panel journey-next" id="custom-next"></div>
+            <p class="journey-education">
+              Your wheelchair should fit your life.
+              Your team can help you explore seating,
+              controls and other features that support
+              your comfort and daily activities.
+            </p>
+            <div class="sage-panel journey-next" id="custom-next"></div>
 
-                <div class="journey-people">
-                   <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="custom-care-team"></ul>
-                </div>
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="custom-care-team"></ul>
+            </div>
 
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
 
-                    <ul>
-                        <li>What features might help me?</li>
-                        <li>Can these features be changed later?</li>
-                        <li>Which features may help as my needs change?</li>
-                    </ul>
-                </div>
+              <ul>
+                <li>What features might help me?</li>
+                <li>Can these features be changed later?</li>
+                <li>Which features may help as my needs change?</li>
+              </ul>
+            </div>
 
-            </section>
-
-
-            <!-- TOPIC 4 -->
-            <section class="journey-panel" id="home-topic" hidden>
-
-                <h3>Getting your home ready</h3>
-
-                <p class="journey-education">
-                    Your team can help you consider doorways,
-                    room layouts and other changes that may
-                    make moving around your home easier.
-                </p>
-                <div class="sage-panel journey-next" id="home-next"></div>
-
-                <div class="journey-people">
-                    <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="home-care-team"></ul>
-                </div>
-
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
-
-                    <ul>
-                        <li>What changes might my home need?</li>
-                        <li>Is financial help available?</li>
-                        <li>Who can help me plan changes to my home?</li>
-                    </ul>
-                </div>
-
-            </section>
+          </section>
 
 
-            <!-- TOPIC 5 -->
-            <section class="journey-panel" id="order-topic" hidden>
+          <!-- TOPIC 4 -->
+          <section class="journey-panel" id="home-topic" hidden>
 
-                <h3>Ordering and understanding coverage</h3>
+            <h3>Getting your home ready</h3>
 
-                <p class="journey-education">
-                    Your care team and equipment supplier can
-                    help you understand the paperwork, costs
-                    and insurance review involved in getting
-                    your wheelchair.
-                </p>
-                <div class="sage-panel journey-next" id="order-next"></div>
+            <p class="journey-education">
+              Your team can help you consider doorways,
+              room layouts and other changes that may
+              make moving around your home easier.
+            </p>
+            <div class="sage-panel journey-next" id="home-next"></div>
 
-                <div class="journey-people">
-                    <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="order-care-team"></ul>
-                </div>
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="home-care-team"></ul>
+            </div>
 
-                <div class="journey-records">
-                    <h4>
-                        <i class="fa-solid fa-wheelchair"
-                           aria-hidden="true"></i>
-                        Equipment requests on record
-                    </h4>
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
 
-                    <ul id="order-list"></ul>
-                </div>
+              <ul>
+                <li>What changes might my home need?</li>
+                <li>Is financial help available?</li>
+                <li>Who can help me plan changes to my home?</li>
+              </ul>
+            </div>
 
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
-
-                    <ul>
-                        <li>Is any paperwork missing?</li>
-                        <li>How much might I need to pay?</li>
-                        <li>Who should I contact for an update?</li>
-                    </ul>
-                </div>
-
-            </section>
+          </section>
 
 
-            <!-- TOPIC 6 -->
-            <section class="journey-panel" id="delivery-topic" hidden>
+          <!-- TOPIC 5 -->
+          <section class="journey-panel" id="order-topic" hidden>
 
-                <h3>Getting to know your new wheelchair</h3>
+            <h3>Ordering and understanding coverage</h3>
 
-                <p class="journey-education">
-                    When your wheelchair arrives, your team can
-                    adjust it to fit you and help you and your
-                    caregivers learn how to use it safely.
-                </p>
-                <div class="sage-panel journey-next" id="delivery-next"></div>
+            <p class="journey-education">
+              Your care team and equipment supplier can
+              help you understand the paperwork, costs
+              and insurance review involved in getting
+              your wheelchair.
+            </p>
+            <div class="sage-panel journey-next" id="order-next"></div>
 
-                <div class="journey-people">
-                    <h4>
-                      <i class = "fa-solid fa-users" aria-hidden="true"></i>
-                      Who can help you?
-                    </h4>
-                    <ul id="delivery-care-team"></ul>
-                </div>
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="order-care-team"></ul>
+            </div>
 
-                <div class="journey-questions">
-                    <h4>
-                        <i class="fa-solid fa-comments"
-                           aria-hidden="true"></i>
-                        Questions you might want to ask
-                    </h4>
+            <div class="journey-records">
+              <h4>
+                <i class="fa-solid fa-wheelchair" aria-hidden="true"></i>
+                Equipment requests on record
+              </h4>
 
-                    <ul>
-                        <li>Who can help if something breaks?</li>
-                        <li>Who should I contact if my chair needs adjustments?</li>
-                        <li>What should I do if I need more training?</li>
-                    </ul>
-                </div>
+              <ul id="order-list"></ul>
+            </div>
 
-            </section>
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
+
+              <ul>
+                <li>Is any paperwork missing?</li>
+                <li>How much might I need to pay?</li>
+                <li>Who should I contact for an update?</li>
+              </ul>
+            </div>
+
+          </section>
+
+
+          <!-- TOPIC 6 -->
+          <section class="journey-panel" id="delivery-topic" hidden>
+
+            <h3>Getting to know your new wheelchair</h3>
+
+            <p class="journey-education">
+              When your wheelchair arrives, your team can
+              adjust it to fit you and help you and your
+              caregivers learn how to use it safely.
+            </p>
+            <div class="sage-panel journey-next" id="delivery-next"></div>
+
+            <div class="journey-people">
+              <h4>
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                Who can help you?
+              </h4>
+              <ul id="delivery-care-team"></ul>
+            </div>
+
+            <div class="journey-questions">
+              <h4>
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                Questions you might want to ask
+              </h4>
+
+              <ul>
+                <li>Who can help if something breaks?</li>
+                <li>Who should I contact if my chair needs adjustments?</li>
+                <li>What should I do if I need more training?</li>
+              </ul>
+            </div>
+
+          </section>
 
         </div>
 
-    </div>
+      </div>
 
-  <a class="journey-source-card"
-   href="https://www.youralsguide.com/qualifying-and-ordering.html">
+      <a class="journey-source-card" href="https://www.youralsguide.com/qualifying-and-ordering.html">
 
-    <span class="journey-icon" aria-hidden="true">
-        <i class="fa-solid fa-book-open"></i>
-    </span>
+        <span class="journey-icon" aria-hidden="true">
+          <i class="fa-solid fa-book-open"></i>
+        </span>
 
-    <span class="card-content">
-        Learn more about getting a wheelchair from <strong>Your ALS Guide</strong>
-    </span>
+        <span class="card-content">
+          Learn more about getting a wheelchair from <strong>Your ALS Guide</strong>
+        </span>
 
-    <i class="fa-solid fa-arrow-up-right-from-square"
-       aria-hidden="true"></i>
-  </a>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
 
-</section>
+    </section>
 
     <!-- Patient-facing clinical overview -->
     <section class="app-view" id="record" hidden>
-      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><h2>My Health Summary</h2></div>
-      <div class="identity-card"><div class="identity-main"><h3 id="identity-name"></h3><p id="identity"></p><p id="identity-condition"></p></div><div class="two-columns safety-grid"><div class="privacy-notice"><h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Allergies</h3><ul id="allergies" class="plain-list"></ul></div><div class="sage-panel"><h3>Code status</h3><p id="code-status"></p></div></div></div>
-      <h3>Daily care and assistance</h3><div id="daily-care" class="surface daily-care"></div>
-      <div class="two-columns health-columns"><div class="surface"><h3>Conditions</h3><ul class="plain-list" id="problems"></ul><h3>Medications</h3><ul class="plain-list" id="medications"></ul><h3>Recent results</h3><ul class="plain-list" id="results"></ul><h3>Immunizations</h3><ul class="plain-list" id="immunizations"></ul></div><div class="surface"><h3>Key care contacts</h3><ul class="plain-list" id="health-contacts"></ul><button id="health-care" class="secondary-action" type="button">View care team</button><h3>Care plan and preferences</h3><ul class="plain-list" id="care-plans"></ul><h3>Advance directives</h3><ul class="plain-list" id="directives"></ul></div></div>
-      <button id="health-share" class="secondary-action rose-action" type="button"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Share My Records</button>
-      <p class="muted">This summary reflects available records and may be incomplete. Confirm current care needs with the patient and their care team.</p>
+      <div class="page-heading"><button class="back-button" type="button"><i class="fa-solid fa-arrow-left"
+            aria-hidden="true"></i> Back</button>
+        <h2>My Health Summary</h2>
+      </div>
+      <div class="identity-card">
+        <div class="identity-main">
+          <h3 id="identity-name"></h3>
+          <p id="identity"></p>
+          <p id="identity-condition"></p>
+        </div>
+        <div class="two-columns safety-grid">
+          <div class="privacy-notice">
+            <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Allergies</h3>
+            <ul id="allergies" class="plain-list"></ul>
+          </div>
+          <div class="sage-panel">
+            <h3>Code status</h3>
+            <p id="code-status"></p>
+          </div>
+        </div>
+      </div>
+      <h3>Daily care and assistance</h3>
+      <div id="daily-care" class="surface daily-care"></div>
+      <div class="two-columns health-columns">
+        <div class="surface">
+          <h3>Conditions</h3>
+          <ul class="plain-list" id="problems"></ul>
+          <h3>Medications</h3>
+          <ul class="plain-list" id="medications"></ul>
+          <h3>Recent results</h3>
+          <ul class="plain-list" id="results"></ul>
+          <h3>Immunizations</h3>
+          <ul class="plain-list" id="immunizations"></ul>
+        </div>
+        <div class="surface">
+          <h3>Key care contacts</h3>
+          <ul class="plain-list" id="health-contacts"></ul><button id="health-care" class="secondary-action"
+            type="button">View care team</button>
+          <h3>Care plan and preferences</h3>
+          <ul class="plain-list" id="care-plans"></ul>
+          <h3>Advance directives</h3>
+          <ul class="plain-list" id="directives"></ul>
+        </div>
+      </div>
+      <button id="health-share" class="secondary-action rose-action" type="button"><i class="fa-solid fa-qrcode"
+          aria-hidden="true"></i> Share My Records</button>
+      <p class="muted">This summary reflects available records and may be incomplete. Confirm current care needs with
+        the patient and their care team.</p>
     </section>
     <p id="error" class="error" role="alert" hidden></p>
-    <p id="basic-signin" hidden><a class="secondary-action" href="./launch.html?basic=1">Try sign-in with basic read access</a></p>
+    <p id="basic-signin" hidden><a class="secondary-action" href="./launch.html?basic=1">Try sign-in with basic read
+        access</a></p>
   </main>
   <script src="./app.js?v=5"></script>
 </body>
+
 </html>
