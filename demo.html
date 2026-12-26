@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo patients | My ALS Mobility</title>
+  <style>
+    :root {
+      --evergreen: #183E33;
+      --forest: #28604B;
+      --sage: #E5EDE5;
+      --ivory: #FAF8F3;
+      --burgundy: #48131D;
+      --rose: #F6E6E8;
+      color: #26382F;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      font-size: 100%;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #C5D9CA 0, var(--ivory) 420px);
+    }
+    header {
+      background: var(--evergreen);
+      border-bottom: 4px solid #A83242;
+      color: white;
+      padding: 1rem;
+    }
+    .brand { max-width: 960px; margin: auto; font-size: 1.5rem; font-weight: 500; }
+    main { max-width: 960px; margin: auto; padding: 1.5rem 1rem 2.5rem; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.65rem, 4vw, 2.25rem); color: var(--evergreen); }
+    .intro { max-width: 72ch; font-size: 1.1rem; margin: 0 0 1.25rem; }
+    .patients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .patient {
+      background: white;
+      border: 1px solid #C6D3C9;
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .initials {
+      width: 3rem; min-height: 3rem;
+      display: grid; place-items: center;
+      border-radius: 50%; background: var(--sage);
+      color: var(--evergreen); font-weight: 700;
+    }
+    h2 { margin: 0; font-size: 1.3rem; color: var(--evergreen); }
+    .patient p { margin: 0; }
+    .patient button { margin-top: auto; }
+    button, .link {
+      font: inherit;
+      min-height: 56px;
+      border-radius: 9px;
+      font-weight: 650;
+      padding: .75rem 1rem;
+      cursor: pointer;
+      text-align: center;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    button { background: var(--evergreen); color: white; }
+    button:hover { background: var(--forest); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--forest); outline-offset: 4px;
+    }
+    .link { display: inline-grid; align-items: center; border-color: var(--forest); color: var(--evergreen); background: white; }
+    #feedback { margin: 1rem 0; padding: 1rem; border-radius: 12px; background: var(--sage); }
+    #feedback[data-error="true"] { color: var(--burgundy); background: var(--rose); }
+    #status { margin: 0; }
+    #duplicates { margin-top: .85rem; display: grid; gap: .6rem; }
+    #duplicates button { text-align: left; }
+    #retry-check { background: white; color: var(--evergreen); border-color: var(--forest); margin-top: .75rem; }
+    details { margin-top: 1rem; }
+    summary { cursor: pointer; min-height: 44px; display: list-item; padding-block: .5rem; font-weight: 600; }
+    .notice { font-size: .95rem; max-width: 76ch; }
+    @media (max-width: 740px) {
+      .patients { grid-template-columns: 1fr; }
+      .patient { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand">My <strong>ALS</strong> Mobility</div></header>
+  <main>
+    <h1>Explore the demonstration</h1>
+    <p class="intro">Choose a fictional patient. If their record is missing, this page will restore it to the public SMART testing sandbox before starting sign-in.</p>
+    <div class="patients">
+      <section class="patient">
+        <span class="initials" aria-hidden="true">BB</span>
+        <h2>Beth Bennett</h2>
+        <p>Beginning mobility planning. Explore referrals and how missing information is handled.</p>
+        <button type="button" data-demo="beth" aria-label="Prepare and launch Beth Bennett">Prepare &amp; launch</button>
+      </section>
+      <section class="patient">
+        <span class="initials" aria-hidden="true">AA</span>
+        <h2>Arthur Allens</h2>
+        <p>Preparing for a wheelchair evaluation. Explore the acquisition journey and appointments.</p>
+        <button type="button" data-demo="arthur" aria-label="Prepare and launch Arthur Allens">Prepare &amp; launch</button>
+      </section>
+      <section class="patient">
+        <span class="initials" aria-hidden="true">CC</span>
+        <h2>Calvin Cole</h2>
+        <p>Living with a power wheelchair. Explore equipment, the health summary and sharing.</p>
+        <button type="button" data-demo="calvin" aria-label="Prepare and launch Calvin Cole">Prepare &amp; launch</button>
+      </section>
+    </div>
+    <section id="feedback" hidden>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="duplicates" hidden></div>
+      <button type="button" id="retry-check" hidden>Check again without restoring</button>
+    </section>
+    <p class="notice"><strong>Synthetic data only.</strong> Selecting Prepare &amp; launch may create the chosen fictional dataset on the public sandbox. Existing records will not be overwritten. This setup page does not access your personal medical records.</p>
+    <details>
+      <summary>Having trouble?</summary>
+      <p>Check your internet connection. If the public sandbox is unavailable or blocks browser uploads, follow the manual restoration instructions in the project's README. If an upload may have succeeded, check for the record before trying to restore it again.</p>
+    </details>
+  </main>
+  <script>
+    // This page only prepares the three supplied synthetic test datasets.
+    // All clinical retrieval in My ALS Mobility still occurs after SMART authorization.
+    "use strict";
+
+    const FHIR_BASE = "https://r4.smarthealthit.org";
+    const ID_SYSTEM = "https://example.org/als-care-manager/demo-patient";
+    const DEMOS = {
+      beth: {
+        name: "Beth Bennett",
+        marker: "ALS-DEMO-BETH",
+        file: "test-data/beth-bennett.json",
+        lastTestedId: "5214580"
+      },
+      arthur: {
+        name: "Arthur Allens",
+        marker: "ALS-DEMO-ARTHUR",
+        file: "test-data/arthur-allens.json",
+        lastTestedId: "5214652"
+      },
+      calvin: {
+        name: "Calvin Cole",
+        marker: "ALS-DEMO-CALVIN",
+        file: "test-data/calvin-cole.json",
+        lastTestedId: "5214595"
+      }
+    };
+
+    const feedback = document.getElementById("feedback");
+    const status = document.getElementById("status");
+    const duplicates = document.getElementById("duplicates");
+    const retry = document.getElementById("retry-check");
+    const buttons = Array.from(document.querySelectorAll("[data-demo]"));
+    const uncertainUploads = new Set();
+    let busy = false;
+    let selectedKey = null;
+
+    function validId(id) {
+      return typeof id === "string" && /^[A-Za-z0-9.-]{1,64}$/.test(id);
+    }
+
+    function hasMarker(patient, demo) {
+      return patient?.resourceType === "Patient" &&
+        Array.isArray(patient.identifier) &&
+        patient.identifier.some(function(identifier) {
+          return identifier.system === ID_SYSTEM && identifier.value === demo.marker;
+        });
+    }
+
+    function showStatus(message, isError = false) {
+      feedback.hidden = false;
+      feedback.dataset.error = String(isError);
+      status.textContent = message;
+    }
+
+    function setBusy(value) {
+      busy = value;
+      buttons.forEach(function(button) { button.disabled = value; });
+      retry.disabled = value;
+    }
+
+    function resetChoices() {
+      duplicates.replaceChildren();
+      duplicates.hidden = true;
+      retry.hidden = true;
+    }
+
+    async function requestJson(url, options = {}) {
+      const controller = new AbortController();
+      const timer = setTimeout(function() { controller.abort(); }, 45000);
+      try {
+        const response = await fetch(url, {
+          ...options,
+          credentials: "omit",
+          cache: "no-store",
+          signal: controller.signal
+        });
+        if (!response.ok) {
+          throw new Error("Request returned HTTP " + response.status + ".");
+        }
+        return await response.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function findDemo(demo) {
+      const url = new URL(FHIR_BASE + "/Patient");
+      url.searchParams.set("identifier", ID_SYSTEM + "|" + demo.marker);
+      url.searchParams.set("_count", "100");
+      url.searchParams.set("_elements", "id,identifier");
+
+      const bundle = await requestJson(url, {
+        headers: { Accept: "application/fhir+json" }
+      });
+
+      if (bundle.resourceType !== "Bundle" || bundle.type !== "searchset") {
+        throw new Error("The sandbox did not return a FHIR search result.");
+      }
+
+      if ((bundle.link || []).some(function(link) { return link.relation === "next"; })) {
+        throw new Error("The search returned additional pages. Cannot safely determine which record to use.");
+      }
+
+      const found = new Map();
+      for (const entry of bundle.entry || []) {
+        const resource = entry.resource;
+        if (resource?.resourceType !== "Patient" || entry.search?.mode === "include") continue;
+        if (!hasMarker(resource, demo) || !validId(resource.id)) {
+          throw new Error("The sandbox returned an unexpected patient. No records will be created.");
+        }
+        found.set(resource.id, resource);
+      }
+
+      if (typeof bundle.total === "number" && bundle.total > found.size) {
+        throw new Error("The patient search result is incomplete. No records will be created.");
+      }
+      return Array.from(found.values());
+    }
+
+    function validateFixture(bundle, demo) {
+      if (bundle?.resourceType !== "Bundle" || bundle.type !== "transaction" ||
+          !Array.isArray(bundle.entry) || !bundle.entry.length) {
+        throw new Error("The repository file is not a FHIR transaction Bundle.");
+      }
+
+      const patientEntries = bundle.entry.filter(function(entry) {
+        return entry.resource?.resourceType === "Patient";
+      });
+
+      if (patientEntries.length !== 1 || !hasMarker(patientEntries[0].resource, demo)) {
+        throw new Error("The file does not contain the expected synthetic patient marker.");
+      }
+
+      const safeEntries = bundle.entry.every(function(entry) {
+        return entry.request?.method === "POST" &&
+          entry.request.url === entry.resource?.resourceType &&
+          /^[A-Za-z]+$/.test(entry.request.url);
+      });
+      if (!safeEntries) {
+        throw new Error("The fixture contains a request other than a resource creation.");
+      }
+      return bundle.entry.indexOf(patientEntries[0]);
+    }
+
+    function transactionPatientId(result, bundle, patientIndex) {
+      if (result?.resourceType !== "Bundle" || result.type !== "transaction-response" ||
+          !Array.isArray(result.entry) || result.entry.length !== bundle.entry.length ||
+          !result.entry.every(function(entry) {
+            return /^2\d\d(?:\s|$)/.test(entry.response?.status || "");
+          })) {
+        throw new Error("The sandbox did not confirm a complete successful transaction.");
+      }
+
+      const patientResponse = result.entry[patientIndex];
+      const location = patientResponse.response?.location || "";
+      const match = location.match(/(?:^|\/)Patient\/([A-Za-z0-9.-]{1,64})(?:\/_history\/[^/]+)?\/?$/);
+      if (!match || !validId(match[1])) {
+        throw new Error("The transaction response did not contain a valid new patient ID.");
+      }
+      return match[1];
+    }
+
+    function startSignIn(id) {
+      if (!validId(id)) throw new Error("Cannot start sign-in without a valid patient ID.");
+      const target = new URL("./launch.html", window.location.href);
+      target.searchParams.set("demoPatient", id);
+      window.location.assign(target.href);
+    }
+
+    function offerDuplicates(demo, matches) {
+      showStatus("Multiple copies of " + demo.name + " exist in the sandbox. Choose an existing record — no new copy was created.");
+      duplicates.hidden = false;
+      for (const patient of matches) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const label = patient.id === demo.lastTestedId
+          ? "Previously tested record (ID " + patient.id + ")"
+          : "Existing record (ID " + patient.id + ")";
+        button.textContent = label;
+        button.addEventListener("click", function() {
+          setBusy(true);
+          try {
+            startSignIn(patient.id);
+          } catch (error) {
+            showStatus(error.message, true);
+            setBusy(false);
+          }
+        });
+        duplicates.appendChild(button);
+      }
+      duplicates.querySelector("button")?.focus();
+    }
+
+    async function prepare(key, checkOnly = false) {
+      if (busy || !Object.prototype.hasOwnProperty.call(DEMOS, key)) return;
+      selectedKey = key;
+      const demo = DEMOS[key];
+      resetChoices();
+      setBusy(true);
+      let navigating = false;
+
+      try {
+        showStatus("Checking for " + demo.name + "…");
+        const matches = await findDemo(demo);
+
+        if (matches.length > 1) {
+          offerDuplicates(demo, matches);
+          return;
+        }
+
+        if (matches.length === 1) {
+          uncertainUploads.delete(key);
+          showStatus(demo.name + " is ready. Starting SMART sign-in…");
+          startSignIn(matches[0].id);
+          navigating = true;
+          return;
+        }
+
+        if (checkOnly || uncertainUploads.has(key)) {
+          showStatus("No matching patient was found. If a previous upload may have succeeded, wait and check again. No new upload was made.", true);
+          retry.hidden = false;
+          return;
+        }
+
+        showStatus(demo.name + " is missing. Loading the fictional dataset…");
+        const fixture = await requestJson(new URL(demo.file, window.location.href));
+        const patientIndex = validateFixture(fixture, demo);
+
+        // If an upload times out, do not automatically repeat a transaction.
+        uncertainUploads.add(key);
+        showStatus("Restoring " + demo.name + " to the public sandbox…");
+        const result = await requestJson(FHIR_BASE, {
+          method: "POST",
+          headers: {
+            Accept: "application/fhir+json",
+            "Content-Type": "application/fhir+json"
+          },
+          body: JSON.stringify(fixture)
+        });
+
+        const id = transactionPatientId(result, fixture, patientIndex);
+        uncertainUploads.delete(key);
+        showStatus(demo.name + " has been restored. Starting SMART sign-in…");
+        startSignIn(id);
+        navigating = true;
+      } catch (error) {
+        const message = error.name === "AbortError" ? "The request timed out." :
+          error instanceof TypeError ? "The sandbox could not be reached or blocked the browser request." : error.message;
+        const next = uncertainUploads.has(key)
+          ? " Do not repeat the upload. Check again first, or follow the README's manual recovery instructions."
+          : " No new upload was confirmed. Check the README if the problem continues.";
+        showStatus(message + next, true);
+        retry.hidden = false;
+      } finally {
+        if (!navigating) setBusy(false);
+      }
+    }
+
+    buttons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        prepare(button.dataset.demo);
+      });
+    });
+
+    retry.addEventListener("click", function() {
+      if (selectedKey) prepare(selectedKey, true);
+    });
+
+    // Restore controls if returning to this page via browser Back.
+    window.addEventListener("pageshow", function() { setBusy(false); });
+  </script>
+</body>
+</html>

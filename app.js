@@ -86,7 +86,8 @@ byId("sign-out").addEventListener("click", function (event) {
     sessionEquipment = []; summary = null; shareBundle = null; refCache.clear();
     clearShare();
     sessionStorage.clear();
-    location.replace("./");
+    //location.replace("./");
+    window.location.href = "demo.html";
 });
 function showJourneyTopic(topicId) {
     if (!byId(topicId) || !byId(topicId).classList.contains("journey-panel")) return;

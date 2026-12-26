@@ -28,7 +28,31 @@
       0, 1, ""
     ];
 
-    var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/WzMsIjUyMTQ2NTIsIDUyMTQ1ODAsIDUyMTQ1OTUiLCIiLCJBVVRPIiwwLDAsMCwiIiwiIiwiIiwiIiwiIiwiIiwiIiwwLDEsIiJd/fhir"
+    // Get the current patient ID from the demo setup page.
+    var demoPatient = new URLSearchParams(window.location.search)
+      .get("demoPatient");
+
+    if (demoPatient && /^[A-Za-z0-9.-]{1,64}$/.test(demoPatient)) {
+      launchOptions[1] = demoPatient;
+    }
+
+    // Construct the sandbox URL using the current launch settings.
+    var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+      + btoa(JSON.stringify(launchOptions))
+        .replace(/=+$/g, "")
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+      + "/fhir";
+
+    // var sandboxIss =
+    //   "https://launch.smarthealthit.org/v/r4/sim/"
+    //   + btoa(JSON.stringify(launchOptions))
+    //       .replace(/=+$/g, "")
+    //       .replace(/\+/g, "-")
+    //       .replace(/\//g, "_")
+    //   + "/fhir";
+
+    //var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/WzMsIjUyMTQ2NTIsIDUyMTQ1ODAsIDUyMTQ1OTUiLCIiLCJBVVRPIiwwLDAsMCwiIiwiIiwiIiwiIiwiIiwiIiwiIiwwLDEsIiJd/fhir"
     //https://launch.smarthealthit.org/v/r4/sim/"
     // + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
     // + "/fhir";
