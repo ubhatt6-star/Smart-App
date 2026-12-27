@@ -2,8 +2,8 @@
 
 A patient-facing SMART on FHIR app that helps patients with amyotrophic lateral sclerosis (ALS) navigate the process of obtaining a custom power wheelchair, access their health records, and share relevant care information across healthcare settings.
 
-- **App:** [Launch My ALS Mobility](https://ubhatt6-star.github.io/Smart-App/demo.html)
-- **Repository:** [GitHub — Smart-App](https://github.com/ubhatt6-star/Smart-App)
+- **App:** https://ubhatt6-star.github.io/Smart-App/demo.html
+- **Repository:** https://github.com/ubhatt6-star/Smart-App
 
 ## Launch instructions
 
